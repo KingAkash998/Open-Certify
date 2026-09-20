@@ -5,6 +5,7 @@ import {
   AIIcon,
   CppIcon,
   BackendIcon,
+  PythonIcon,
 } from "@/components/vectors/CertificationIcons";
 
 interface CertificationCardProps {
@@ -15,6 +16,7 @@ const certificationIcons: Record<string, React.FC<{ className?: string }>> = {
   "cert-ai": AIIcon,
   "cert-cpp": CppIcon,
   "cert-backend": BackendIcon,
+  "cert-python" : PythonIcon,
 };
 
 export const CertificationCard: React.FC<CertificationCardProps> = ({
