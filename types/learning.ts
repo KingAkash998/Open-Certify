@@ -147,7 +147,9 @@ export interface PracticeQuestion {
 export interface CodeExerciseData {
   id: string;
   title: string;
+  instructions: string;
   initialCode: string;
+  hint: string;
   expectedOutput: string;
 }
 
