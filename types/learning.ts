@@ -144,8 +144,10 @@ export interface PracticeQuestion {
   explanation: string;
 }
 
-export interface CodeChallengeTestCase {
-  input: string;
+export interface CodeExerciseData {
+  id: string;
+  title: string;
+  initialCode: string;
   expectedOutput: string;
 }
 
@@ -156,6 +158,6 @@ export interface CodeChallenge {
   prompt: string;
   starterCode: string;
   solutionCode: string;
-  testCases: CodeChallengeTestCase[];
+  testCases: CodeExerciseData[];
   hints: string[];
 }
