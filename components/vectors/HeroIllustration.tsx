@@ -1,3 +1,5 @@
+import React from "react";
+
 export const HeroIllustration: React.FC = () => {
   return (
     <div className="w-full max-w-xl mx-auto p-4 rounded-xl border border-border bg-surface shadow-sm">

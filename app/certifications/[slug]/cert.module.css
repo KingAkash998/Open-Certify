@@ -1,0 +1,691 @@
+/* ------------------------------------------------------------------
+   cert.module.css
+   Plain CSS, no Tailwind needed. Class names are local to this page.
+   Colors come from your theme variables, so it follows
+   light / dark / midnight automatically.
+------------------------------------------------------------------- */
+
+.page {
+    --p: hsl(var(--primary));
+    --fg: hsl(var(--foreground));
+    --muted: hsl(var(--muted-foreground));
+    --line: hsl(var(--border));
+    --card: hsl(var(--surface));
+    --soft: hsl(var(--surface-muted));
+    --violet: hsl(263 80% 68%);
+
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(14px, 3vw, 32px) clamp(14px, 3vw, 24px) clamp(40px, 6vw, 72px);
+}
+
+/* ------------------------------ top bar ------------------------------ */
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.back svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s;
+}
+
+.back:hover {
+    color: var(--p);
+    border-color: var(--p);
+}
+
+.back:hover svg {
+    transform: translateX(-3px);
+}
+
+.back:focus-visible,
+.btn:focus-visible,
+.lesson:focus-visible,
+.tool:focus-visible,
+.jump:focus-visible,
+.summary:focus-visible {
+    outline: 2px solid var(--p);
+    outline-offset: 3px;
+}
+
+/* ------------------------------ hero ------------------------------ */
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: clamp(16px, 4vw, 40px);
+    margin-top: 14px;
+    overflow: hidden;
+    padding: clamp(20px, 3.5vw, 36px);
+    border-radius: 24px;
+    border: 1px solid hsl(var(--primary) / 0.3);
+    background:
+            radial-gradient(70% 130% at 0% 0%, hsl(var(--primary) / 0.16), transparent 70%),
+            var(--card);
+}
+
+.category {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: hsl(var(--primary) / 0.12);
+    border: 1px solid hsl(var(--primary) / 0.28);
+    color: var(--p);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.title {
+    margin: 12px 0 0;
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.desc {
+    max-width: 40rem;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: clamp(0.9rem, 1.5vw, 0.98rem);
+    line-height: 1.7;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.chip svg {
+    width: 16px;
+    height: 16px;
+    color: var(--p);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chip b {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.chip span {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
+}
+
+.btn:hover svg {
+    transform: translateX(3px);
+}
+
+.btnPrimary {
+    background: var(--p);
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 8px 22px hsl(var(--primary) / 0.3);
+}
+
+.btnPrimary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px hsl(var(--primary) / 0.4);
+}
+
+.btnGhost {
+    border: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--fg);
+}
+
+.btnGhost:hover {
+    border-color: var(--p);
+    color: var(--p);
+}
+
+.badgeArt {
+    width: clamp(130px, 18vw, 190px);
+    height: auto;
+    color: var(--p);
+}
+
+/* ------------------------------ layout ------------------------------ */
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    align-items: start;
+    gap: clamp(18px, 3vw, 32px);
+    margin-top: clamp(24px, 4vw, 40px);
+}
+
+.sectionHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--p);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.h2 {
+    margin: 4px 0 0;
+    font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+}
+
+.tools {
+    display: flex;
+    gap: 8px;
+}
+
+.tool {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.tool:hover {
+    color: var(--p);
+    border-color: var(--p);
+}
+
+/* ------------------------------ syllabus (timeline) ------------------------------ */
+.list {
+    position: relative;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.list::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--p), hsl(var(--primary) / 0.15));
+}
+
+.item {
+    position: relative;
+    margin: 0 0 14px 46px;
+}
+
+.node {
+    position: absolute;
+    left: -46px;
+    top: 14px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--p);
+    background: var(--card);
+    color: var(--p);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.nodeFirst {
+    background: var(--p);
+    color: hsl(var(--primary-foreground));
+}
+
+.module {
+    scroll-margin-top: 84px; /* keeps the module below the sticky header when you jump to it */
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.module:hover,
+.module[open] {
+    border-color: hsl(var(--primary) / 0.45);
+}
+
+.module[open] {
+    box-shadow: 0 12px 30px hsl(var(--primary) / 0.08);
+}
+
+.summary {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.summary::-webkit-details-marker {
+    display: none;
+}
+
+.moduleLabel {
+    margin: 0;
+    color: var(--p);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.moduleTitle {
+    margin: 3px 0 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.moduleDesc {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.6;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.chev {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    color: var(--muted);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.25s;
+}
+
+.module[open] .chev {
+    transform: rotate(180deg);
+}
+
+.lessons {
+    margin: 0;
+    padding: 4px 12px 14px;
+    list-style: none;
+    border-top: 1px solid var(--line);
+}
+
+.lesson {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-top: 8px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: var(--soft);
+    color: var(--fg);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+}
+
+.lesson:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    transform: translateX(3px);
+}
+
+.lessonMain {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.lessonNum {
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+}
+
+.lessonTitle {
+    font-size: 0.88rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.lessonSide {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.level {
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.easy {
+    color: hsl(var(--success));
+    border-color: hsl(var(--success) / 0.45);
+    background: hsl(var(--success) / 0.1);
+}
+
+.mid {
+    color: hsl(var(--warning));
+    border-color: hsl(var(--warning) / 0.45);
+    background: hsl(var(--warning) / 0.1);
+}
+
+.hard {
+    color: hsl(var(--danger));
+    border-color: hsl(var(--danger) / 0.45);
+    background: hsl(var(--danger) / 0.1);
+}
+
+.mins {
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+}
+
+.go {
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.lesson:hover .go {
+    transform: translateX(3px);
+    color: var(--p);
+}
+
+.empty {
+    margin: 18px 0 0;
+    padding: 24px;
+    border-radius: 18px;
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* ------------------------------ side panel ------------------------------ */
+.aside {
+    position: sticky;
+    top: 76px;
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--card);
+}
+
+.asideTitle {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.jumps {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.jump {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.jump:hover {
+    background: var(--soft);
+    color: var(--fg);
+}
+
+.jumpNum {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: hsl(var(--primary) / 0.14);
+    color: var(--p);
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.asideCta {
+    width: 100%;
+    margin-top: 14px;
+}
+
+/* ------------------------------ scroll reveal ------------------------------ */
+.reveal {
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.shown {
+    opacity: 1;
+    transform: none;
+}
+
+/* ------------------------------ tablets and phones ------------------------------ */
+@media (max-width: 960px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .aside {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+    .badgeArt {
+        display: none;
+    }
+    .item {
+        margin-left: 40px;
+    }
+    .node {
+        left: -40px;
+        width: 28px;
+        height: 28px;
+        font-size: 0.72rem;
+    }
+    .list::before {
+        left: 13px;
+    }
+    .actions .btn {
+        flex: 1 1 100%;
+    }
+    .summary {
+        padding: 14px;
+    }
+    .tools {
+        width: 100%;
+    }
+    .tool {
+        flex: 1;
+    }
+}
+
+/* ------------------------------ motion (skipped for "reduce motion") ------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+    .rise {
+        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+    .rise1 { animation-delay: 0.08s; }
+    .rise2 { animation-delay: 0.16s; }
+    .rise3 { animation-delay: 0.24s; }
+
+    .nodeFirst::after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border-radius: 50%;
+        border: 2px solid var(--p);
+        animation: ping 2.2s ease-out infinite;
+    }
+
+    /* certification badge art (200 x 200, center is 100px 100px) */
+    .spinSlow { transform-origin: 100px 100px; animation: spin 20s linear infinite; }
+    .spinFast { transform-origin: 100px 100px; animation: spin 11s linear infinite reverse; }
+    .shieldBob { animation: bob 4s ease-in-out infinite; }
+    .checkLoop { stroke-dasharray: 1; animation: checkLoop 4.5s ease-in-out infinite; }
+    .twinkle { animation: twinkle 3s ease-in-out infinite; }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes ping {
+    0%   { transform: scale(1); opacity: 0.6; }
+    80%, 100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+}
+@keyframes checkLoop {
+    0%, 25%  { stroke-dashoffset: 1; }
+    50%, 88% { stroke-dashoffset: 0; }
+    100%     { stroke-dashoffset: 1; }
+}
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50%      { opacity: 0.9; }
+}

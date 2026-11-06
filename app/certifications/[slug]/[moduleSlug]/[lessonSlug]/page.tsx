@@ -5,14 +5,13 @@ import { getCertificationBySlug } from "@/data";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { MCQCard } from "@/components/interactive/MCQsCard";
-import { CodeEditor } from "@/components/interactive/CodeEditor";
 import { Callout } from "@/components/learning/Callout";
 import { CommonMistakes } from "@/components/learning/CommonMistakes";
 import { FormulaBlock } from "@/components/interactive/FormulaBlock";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { WorkExample } from "@/components/interactive/WorkedExample";
 import { ProgressTracker } from "@/components/learning/ProgressTracker";
-
+import CodeEditor from "@/components/CodeEditor/Codeeditorlazy";
 export default async function LessonPage({
   params,
 }: {
@@ -270,16 +269,11 @@ export default async function LessonPage({
                       </div>
                     )}
 
-                    {/* Code Editor Component */}
+                     {/*Code Editor Component*/}
+
                     <CodeEditor
-                      exercise={{
-                        id: ex.id,
-                        title: ex.title,
-                        instructions: ex.problem,
-                        initialCode: ex.starterCode?.trim() || "", // Trim leading whitespace
-                        expectedOutput: "",
-                        hint: ex.hints?.[0] || "",
-                      }}
+                        language="python"
+                        tests={[{ name: "prints Hello", expected: "Hello" }]}
                     />
 
                     {/* Collapsible Hints & Solution */}

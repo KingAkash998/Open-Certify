@@ -1,84 +1,68 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { getCertificationBySlug } from "@/data";
 import { AppShell } from "@/components/layout/AppShell";
-import { Callout } from "@/components/learning/Callout";
-import StartSign from "@/public/StartSign";
+import ModuleView from "./ModuleView";
+import type { ModuleViewData } from "./ModuleView";
 
-export default async function ModulePage({
-  params,
-}: {
-  params: Promise<{ slug: string; moduleSlug: string }>;
-}) {
+/* ------------------------------------------------------------------
+   This page stays a SERVER component (it reads your data and handles
+   "not found"). Everything that depends on the learner's progress lives
+   in ModuleView.tsx, a client component, because progress is stored in
+   the learner's browser.
+------------------------------------------------------------------- */
+
+type Params = Promise<{ slug: string; moduleSlug: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { slug, moduleSlug } = await params;
+  const cert = getCertificationBySlug(slug);
+  const mod = cert?.modules?.find((m) => m.slug === moduleSlug);
+  if (!cert || !mod) return { title: "Module not found" };
+  return {
+    title: `${mod.title} | ${cert.title}`,
+    description: mod.description,
+  };
+}
+
+export default async function ModulePage({ params }: { params: Params }) {
   const { slug, moduleSlug } = await params;
   const cert = getCertificationBySlug(slug);
 
   if (!cert) notFound();
 
-  const currentModule = cert.modules?.find((m) => m.slug === moduleSlug);
+  const modules = cert.modules ?? [];
+  const index = modules.findIndex((m) => m.slug === moduleSlug);
 
-  if (!currentModule) notFound();
+  if (index === -1) notFound();
+
+  const currentModule = modules[index];
+  const prev = modules[index - 1];
+  const next = modules[index + 1];
+
+  // only plain, serializable data is passed to the client component
+  const data: ModuleViewData = {
+    certSlug: cert.slug,
+    certTitle: cert.title,
+    moduleSlug: currentModule.slug,
+    moduleOrder: currentModule.order,
+    title: currentModule.title,
+    description: currentModule.description,
+    labsCount: Number(currentModule.labsCount) || 0,
+    lessons: currentModule.lessons.map((lesson) => ({
+      id: String(lesson.id),
+      slug: lesson.slug,
+      title: lesson.title,
+      difficulty: String(lesson.difficulty),
+      durationMinutes: Number(lesson.durationMinutes) || 0,
+    })),
+    prev: prev ? { slug: prev.slug, title: prev.title } : null,
+    next: next ? { slug: next.slug, title: next.title } : null,
+  };
 
   return (
-    <AppShell>
-      <div className="max-w-5xl mx-auto px-6 py-10 space-y-8">
-        {/* Module Header */}
-        <div className="space-y-3 border-b border-border pb-6">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase text-primary tracking-wider">
-              Module {currentModule.order}
-            </span>
-            <span className="text-xs text-muted-foreground">
-              {currentModule.lessons.length} Lessons • {currentModule.labsCount}{" "}
-              Practice Labs
-            </span>
-          </div>
-          <h1 className="text-3xl font-bold tracking-tight">
-            {currentModule.title}
-          </h1>
-          <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl">
-            {currentModule.description}
-          </p>
-        </div>
-
-        <Callout type="info" title="Module Overview">
-          Complete lessons sequentially to unlock hands-on labs and the final
-          assessment for this module.
-        </Callout>
-
-        {/* Lessons List */}
-        <div className="space-y-4">
-          <h2 className="text-lg font-semibold">Lessons</h2>
-          <div className="space-y-3">
-            {currentModule.lessons.map((lesson, index) => (
-              <div
-                key={lesson.id}
-                className="p-4  rounded-lg border border-border bg-surface flex items-center justify-between hover:border-primary/50 transition-colors">
-                <div className="space-y-1">
-                  <div className="flex items-center space-x-2">
-                    <span className="text-xs font-mono text-muted-foreground">
-                      {String(index + 1).padStart(2, "0")}.
-                    </span>
-                    <h3 className="text-sm font-semibold">{lesson.title}</h3>
-                  </div>
-                  <div className="flex space-x-3 text-xs text-muted-foreground">
-                    <span>Difficulty: {lesson.difficulty}</span>
-                    <span>•</span>
-                    <span>{lesson.durationMinutes} mins</span>
-                  </div>
-                </div>
-
-                <Link
-                  href={`/certifications/${cert.slug}/${currentModule.slug}/${lesson.slug}`}
-                  className="px-3 py-1.5 text-xs font-medium rounded bg-primary text-primary-foreground hover:opacity-90 transition-opacity flex items-center gap-0.5 min-w-min border whitespace-nowrap border-white/30">
-                  <span>Start Lesson</span>
-                  <StartSign className="h-3 w-3"/>
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </AppShell>
+      <AppShell>
+        <ModuleView data={data} />
+      </AppShell>
   );
 }
