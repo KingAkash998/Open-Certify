@@ -1,0 +1,813 @@
+/* ------------------------------------------------------------------
+   lesson.module.css
+   Plain CSS, no Tailwind needed. Used by the lesson layout, the Theory
+   page, the Lab page and the components in _components/.
+   Colors come from your theme variables (light / dark / midnight).
+------------------------------------------------------------------- */
+
+.page {
+    --p: hsl(var(--primary));
+    --fg: hsl(var(--foreground));
+    --muted: hsl(var(--muted-foreground));
+    --line: hsl(var(--border));
+    --card: hsl(var(--surface));
+    --soft: hsl(var(--surface-muted));
+    --ok: hsl(var(--success));
+    --bad: hsl(var(--danger));
+    --warn: hsl(var(--warning));
+
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 40px);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(14px, 3vw, 28px) clamp(14px, 3vw, 24px) clamp(40px, 6vw, 72px);
+}
+
+.page a:focus-visible,
+.page button:focus-visible,
+.page summary:focus-visible {
+    outline: 2px solid var(--p);
+    outline-offset: 3px;
+}
+
+.main {
+    min-width: 0;
+    max-width: 780px;
+}
+
+/* ------------------------------ sidebar ------------------------------ */
+.side {
+    position: sticky;
+    top: 76px;
+    align-self: start;
+    max-height: calc(100vh - 96px);
+    overflow: auto;
+}
+
+.sideHead {
+    margin-bottom: 12px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--card);
+}
+
+.sideCert {
+    margin: 0;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.sideModule {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.sideBar {
+    height: 5px;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--line);
+}
+
+.sideBarFill {
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+    background: var(--ok);
+    transition: width 0.5s ease-out;
+}
+
+.sideNav {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sideLink {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sideLink:hover {
+    background: var(--soft);
+    color: var(--fg);
+}
+
+.sideActive {
+    background: hsl(var(--primary) / 0.1);
+    border-color: hsl(var(--primary) / 0.3);
+    color: var(--p);
+}
+
+.sideMark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    color: transparent;
+}
+
+.sideMark svg {
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sideDone .sideMark {
+    border-color: var(--ok);
+    background: hsl(var(--success) / 0.18);
+    color: var(--ok);
+}
+
+/* ------------------------------ lesson header ------------------------------ */
+.eyebrow {
+    margin: 0;
+    color: var(--p);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.title {
+    margin: 8px 0 0;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pill {
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.overview {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+}
+
+/* ------------------------------ tabs ------------------------------ */
+.tabs {
+    display: flex;
+    gap: 6px;
+    margin-top: 22px;
+    padding: 5px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+}
+
+.tab {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+.tab:hover {
+    color: var(--fg);
+}
+
+.tab svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tabActive {
+    background: var(--card);
+    color: var(--p);
+    box-shadow: 0 4px 14px hsl(var(--primary) / 0.14);
+}
+
+.badge {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--line);
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+.badgeOk {
+    background: hsl(var(--success) / 0.18);
+    color: var(--ok);
+}
+
+.content {
+    margin-top: 26px;
+}
+
+/* ------------------------------ theory content ------------------------------ */
+.card {
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--card);
+}
+
+.cardTitle {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.stack > * + * {
+    margin-top: 28px;
+}
+
+.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.toc a {
+    display: block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.toc a:hover {
+    border-color: var(--p);
+    color: var(--p);
+}
+
+.section {
+    scroll-margin-top: 84px;
+}
+
+.section > * + * {
+    margin-top: 16px;
+}
+
+.h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.qCard {
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--card);
+}
+
+.qLabel {
+    margin: 0;
+    color: var(--p);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.qText {
+    margin: 8px 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.reveal {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+}
+
+.reveal summary {
+    cursor: pointer;
+    color: var(--p);
+    font-weight: 700;
+}
+
+.reveal summary:hover {
+    text-decoration: underline;
+}
+
+.answerBox {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--soft);
+}
+
+.answerBox p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.answerBox p + p {
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+/* ------------------------------ next step cards ------------------------------ */
+.next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 1px solid hsl(var(--primary) / 0.4);
+    background:
+            radial-gradient(70% 160% at 0% 0%, hsl(var(--primary) / 0.14), transparent 70%),
+            var(--card);
+}
+
+.nextTitle {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.nextText {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+.doneRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ------------------------------ buttons ------------------------------ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
+}
+
+.btn:hover svg {
+    transform: translateX(3px);
+}
+
+.btnPrimary {
+    background: var(--p);
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 8px 22px hsl(var(--primary) / 0.28);
+}
+
+.btnPrimary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px hsl(var(--primary) / 0.4);
+}
+
+.btnSuccess {
+    background: var(--ok);
+    color: hsl(var(--success-foreground));
+    box-shadow: 0 8px 22px hsl(var(--success) / 0.28);
+}
+
+.btnSuccess:hover {
+    transform: translateY(-2px);
+}
+
+.btnGhost {
+    border-color: var(--line);
+    background: var(--soft);
+    color: var(--fg);
+}
+
+.btnGhost:hover {
+    border-color: var(--p);
+    color: var(--p);
+}
+
+.btnSmall {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+}
+
+.doneBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid hsl(var(--success) / 0.45);
+    background: hsl(var(--success) / 0.1);
+    color: var(--ok);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.doneBadge svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.linkBtn {
+    padding: 4px 2px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.linkBtn:hover {
+    color: var(--p);
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.notReady {
+    opacity: 0;
+}
+
+.ready {
+    opacity: 1;
+    transition: opacity 0.3s ease-out;
+}
+
+/* ------------------------------ lab ------------------------------ */
+.labIntro {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+.summary {
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--card);
+}
+
+.summaryRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.meter {
+    height: 7px;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 7px;
+    background: var(--line);
+}
+
+.meterFill {
+    display: block;
+    height: 100%;
+    border-radius: 7px;
+    background: var(--p);
+    transition: width 0.5s ease-out, background 0.3s;
+}
+
+.meterDone {
+    background: var(--ok);
+}
+
+.summaryDone {
+    border-color: hsl(var(--success) / 0.5);
+    background:
+            radial-gradient(60% 160% at 0% 50%, hsl(var(--success) / 0.14), transparent 70%),
+            var(--card);
+}
+
+.summaryNote {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+.exercises {
+    display: grid;
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.exercise {
+    padding: 18px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    transition: border-color 0.3s;
+}
+
+.exerciseDone {
+    border-color: hsl(var(--success) / 0.5);
+}
+
+.exHead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.exTitle {
+    margin: 4px 0 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.exStatus {
+    flex: 0 0 auto;
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.exStatusDone {
+    border-color: hsl(var(--success) / 0.5);
+    background: hsl(var(--success) / 0.12);
+    color: var(--ok);
+}
+
+.problem {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.reqs {
+    margin: 14px 0 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+}
+
+.reqs strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+}
+
+.reqs ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.7;
+}
+
+.editorBox {
+    margin-top: 16px;
+}
+
+.exFooter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.help {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+}
+
+.hintList {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.hint {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid hsl(var(--warning) / 0.4);
+    background: hsl(var(--warning) / 0.09);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.hintLabel {
+    margin-right: 6px;
+    color: var(--warn);
+    font-weight: 800;
+}
+
+.helpRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.solution {
+    margin: 10px 0 0;
+    padding: 12px 14px;
+    overflow-x: auto;
+    border-radius: 12px;
+    background: hsl(222 47% 6%);
+    color: hsl(213 31% 91%);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    line-height: 1.65;
+    white-space: pre;
+}
+
+/* ------------------------------ previous / next lesson ------------------------------ */
+.pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+/* ------------------------------ tablets and phones ------------------------------ */
+@media (max-width: 767px) {
+    .page {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .side {
+        display: none; /* phones use your MobileNavigation instead */
+    }
+    .tab {
+        height: 40px;
+        font-size: 0.84rem;
+    }
+    .next .btn,
+    .pager .btn {
+        flex: 1 1 100%;
+    }
+    .exercise {
+        padding: 14px;
+    }
+}
+
+/* ------------------------------ motion (skipped for "reduce motion") ------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+    .rise {
+        animation: rise 0.5s ease-out backwards;
+    }
+    .content {
+        animation: rise 0.45s ease-out backwards;
+    }
+    .doneBadge svg path,
+    .sideDone .sideMark svg path {
+        stroke-dasharray: 1;
+        animation: draw 0.4s ease-out backwards;
+    }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to   { stroke-dashoffset: 0; }
+}
