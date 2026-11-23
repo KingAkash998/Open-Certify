@@ -1,22 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { AppShell } from "@/components/layout/AppShell";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
-import { ProgressTracker } from "@/components/learning/ProgressTracker";
-import { getLessonContext } from "./lesson";
-import LessonSidebar from "./lessonSideBar";
-import LessonTabs from "./lessonTabs";
-import styles from "./lesson.module.css";
+import { getLessonContext } from "@/lib/lesson";
+import LessonSidebar from "@/components/lesson/LessonSidebar";
+import LessonTabs from "@/components/lesson/LessonTabs";
+import styles from "@/components/lesson/lesson.module.css";
 
-/* ------------------------------------------------------------------
+/*
    layout.tsx  -  shared by /theory and /lab
 
    It shows everything that stays the same while the learner switches
    tabs: the lesson list, the title, the Theory | Lab tabs, and the
    previous / next lesson buttons. The pages only render their own content.
-------------------------------------------------------------------- */
-
+*/
 type Params = Promise<{ slug: string; moduleSlug: string; lessonSlug: string }>;
 
 export default async function LessonLayout({
@@ -33,7 +30,7 @@ export default async function LessonLayout({
     const { cert, module: currentModule, lesson, prev, next, exercises, hasLab, base } = ctx;
 
     return (
-        <AppShell>
+        <>
             {/* Mobile navigation drawer (small screens) */}
             <MobileNavigation
                 certificationTitle={cert.title}
@@ -42,12 +39,6 @@ export default async function LessonLayout({
                 moduleSlug={currentModule.slug}
                 lessons={currentModule.lessons}
                 currentLessonSlug={lesson.slug}
-            />
-
-            <ProgressTracker
-                certSlug={cert.slug}
-                moduleSlug={currentModule.slug}
-                lessonSlug={lesson.slug}
             />
 
             <div className={styles.page}>
@@ -119,6 +110,6 @@ export default async function LessonLayout({
                     </nav>
                 </div>
             </div>
-        </AppShell>
+        </>
     );
 }

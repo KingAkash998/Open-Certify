@@ -12,7 +12,7 @@ export const AI_Engineering_Certification: Certification = {
   category: "AI",
   estimatedHours: 133,
   totalModules: 12,
-  status: "Coming Soon",
+  status: "coming-soon",
   iconName: "code",
   modules: []
 }

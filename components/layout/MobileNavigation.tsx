@@ -30,7 +30,7 @@ export function MobileNavigation({
   const activeLesson = lessons.find((l) => l.slug === currentLessonSlug);
 
   return (
-    <div className="md:hidden w-full border-b border-border bg-surface px-4 py-3">
+    <div className="md:hidden w-full glass-bar px-4 py-3">
       {/* Mobile Bar Controls */}
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2 text-xs truncate max-w-[80%]">

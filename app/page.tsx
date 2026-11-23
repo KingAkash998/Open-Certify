@@ -1,19 +1,14 @@
-"use client";
-import "./globals.css";
-import { useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { ALL_CERTIFICATIONS } from "@/data";
 import { CertificationCard } from "@/components/learning/CertificationCard";
-import { AppShell } from "@/components/layout/AppShell";
-import { useRouter } from "next/navigation";
-import BookHero from "@/components/vectors/Hero";
-import { HeroBackdrop, IconCode, IconLayers, IconShield, JourneyPath, OrbitMark } from "./HomeHeart";
-import styles from "./Home.module.css";
+import Reveal from "@/components/ui/Reveal";
+import BookHero from "@/components/svg/HeroBook";
+import { HeroBackdrop, IconCode, IconLayers, IconShield, JourneyPath, OrbitMark } from "@/components/svg/HomeArt";
+import styles from "@/components/home/home.module.css";
 
-/* ------------------------------------------------------------------
+/*
    Edit the words of the "Why learn here" cards here.
-------------------------------------------------------------------- */
+*/
 const FEATURES = [
   {
     Icon: IconLayers,
@@ -34,76 +29,15 @@ const FEATURES = [
 
 const ARROW = <path d="M5 12h14M13 6l6 6-6 6" />;
 
-/* ------------------------------------------------------------------
-   Reveal: fades a block up when it scrolls into view.
-   Content already on screen (or with "reduce motion" on) just shows.
-------------------------------------------------------------------- */
-type RevealState = "visible" | "hidden" | "shown";
-
-function Reveal({
-                  children,
-                  delay = 0,
-                  className = "",
-                }: {
-  children: ReactNode;
-  delay?: number; // milliseconds
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<RevealState>("visible");
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.95) return;
-
-    setState("hidden");
-    const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setState("shown");
-            observer.disconnect();
-          }
-        },
-        { threshold: 0.1 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const stateClass = state === "hidden" ? styles.hidden : state === "shown" ? styles.shown : "";
-
-  return (
-      <div
-          ref={ref}
-          className={`${styles.reveal} ${stateClass} ${className}`}
-          style={state === "shown" && delay ? { transitionDelay: `${delay}ms` } : undefined}
-      >
-        {children}
-      </div>
-  );
-}
-
 export default function LandingPage() {
-  const router = useRouter();
-  const handleSelect = (id: string) => {
-    const certification = ALL_CERTIFICATIONS.find((cert) => cert.id === id);
-
-    if (certification) {
-      router.push(`/certifications/${certification.slug}`);
-    }
-  };
-
   return (
-      <div>
-        <AppShell>
+      <>
           <div className={styles.mobileOnly}>
             <BookHero />
           </div>
 
           <div className={styles.main}>
-            {/* ------------------------------ hero ------------------------------ */}
+            {/* Hero section starts here */}
             <section className={styles.hero}>
               <HeroBackdrop className={styles.backdrop} />
 
@@ -140,7 +74,7 @@ export default function LandingPage() {
               </div>
             </section>
 
-            {/* ------------------------------ why learn here ------------------------------ */}
+            {/* Why learn here section starts here */}
             <Reveal className={styles.section}>
               <div className={styles.center}>
                 <p className={styles.eyebrow}>Why Open Certify</p>
@@ -159,7 +93,7 @@ export default function LandingPage() {
               </div>
             </Reveal>
 
-            {/* ------------------------------ available certifications ------------------------------ */}
+            {/* Available certifications section starts here */}
             <section className={styles.section}>
               <Reveal>
                 <div className={styles.tracksHead}>
@@ -178,13 +112,13 @@ export default function LandingPage() {
               <div className={styles.grid}>
                 {ALL_CERTIFICATIONS.map((cert, i) => (
                     <Reveal key={cert.id} delay={(i % 3) * 90} className={styles.cardWrap}>
-                      <CertificationCard certification={cert} onSelect={handleSelect} />
+                      <CertificationCard certification={cert} />
                     </Reveal>
                 ))}
               </div>
             </section>
 
-            {/* ------------------------------ closing call to action ------------------------------ */}
+            {/* Closing call to action section starts here */}
             <Reveal className={styles.section}>
               <div className={styles.cta}>
                 <div>
@@ -208,7 +142,6 @@ export default function LandingPage() {
               </div>
             </Reveal>
           </div>
-        </AppShell>
-      </div>
+      </>
   );
 }

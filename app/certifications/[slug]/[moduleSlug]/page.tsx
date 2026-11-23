@@ -1,17 +1,15 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getCertificationBySlug } from "@/data";
-import { AppShell } from "@/components/layout/AppShell";
-import ModuleView from "./ModuleView";
-import type { ModuleViewData } from "./ModuleView";
+import { getCertificationBySlug } from "../../@/data";
+import ModuleView from "../../@/components/module/ModuleView";
+import type { ModuleViewData } from "../../@/components/module/ModuleView";
 
-/* ------------------------------------------------------------------
+/*
    This page stays a SERVER component (it reads your data and handles
    "not found"). Everything that depends on the learner's progress lives
    in ModuleView.tsx, a client component, because progress is stored in
    the learner's browser.
-------------------------------------------------------------------- */
-
+*/
 type Params = Promise<{ slug: string; moduleSlug: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
@@ -61,8 +59,8 @@ export default async function ModulePage({ params }: { params: Params }) {
   };
 
   return (
-      <AppShell>
+      <>
         <ModuleView data={data} />
-      </AppShell>
+      </>
   );
 }

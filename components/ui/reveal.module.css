@@ -1,0 +1,13 @@
+.reveal {
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.shown {
+    opacity: 1;
+    transform: none;
+}

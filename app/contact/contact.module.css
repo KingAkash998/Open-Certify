@@ -1,4 +1,4 @@
-/* ------------------------------------------------------------------
+/*
    contact.module.css
    Plain CSS, no Tailwind needed. Every class name is local to the
    contact page, so it cannot clash with the rest of your site.
@@ -7,8 +7,7 @@
    - Want everything bigger or smaller? Change the numbers in the
      "COMPACT" block near the end (short screens) or the base rules.
    - Want other colors? Change the first block below.
-------------------------------------------------------------------- */
-
+*/
 .page {
     --accent: #f5a623;
     --accent-2: #ffd36b;
@@ -74,7 +73,7 @@
     padding: clamp(18px, 2.4vw, 26px);
 }
 
-/* ------------------------------ left card ------------------------------ */
+/* Left card styles start here */
 .info {
     padding-bottom: 200px; /* room for the globe */
 }
@@ -212,7 +211,7 @@
     color: var(--accent);
 }
 
-/* ------------------------------ right card ------------------------------ */
+/* Right card styles start here */
 .formTitle {
     margin: 0 0 12px;
     font-size: clamp(1.25rem, 2.2vw, 1.55rem);
@@ -451,7 +450,7 @@
     outline: none;
 }
 
-/* ------------------------------ quick answers ------------------------------ */
+/* Quick answers styles start here */
 .faq {
     max-width: 700px;
     margin: clamp(24px, 4vw, 44px) auto 0;
@@ -519,7 +518,7 @@
     font-size: 0.88rem;
 }
 
-/* ------------------------------ COMPACT: short laptop screens ------------------------------
+/* COMPACT: short laptop screens
    On desktop screens that are not very tall (most laptops), shrink a little
    more so both cards fit without scrolling. */
 @media (min-width: 861px) and (max-height: 780px) {
@@ -603,7 +602,7 @@
     }
 }
 
-/* ------------------------------ phones and tablets ------------------------------ */
+/* Phones and tablets styles start here */
 @media (max-width: 860px) {
     .grid {
         grid-template-columns: 1fr;
@@ -656,7 +655,7 @@
     }
 }
 
-/* ------------------------------ motion (skipped for "reduce motion") ------------------------------ */
+/* Motion (skipped for "reduce motion") styles start here */
 @media (prefers-reduced-motion: no-preference) {
     .page::before {
         animation: drift 18s ease-in-out infinite alternate;

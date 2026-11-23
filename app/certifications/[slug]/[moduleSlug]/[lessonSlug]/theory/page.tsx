@@ -2,21 +2,21 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Callout } from "@/components/learning/Callout";
+import VideoPlayer from "@/components/ui/VideoPlayer";
 import { CommonMistakes } from "@/components/learning/CommonMistakes";
-import { FormulaBlock } from "@/components/interactive/FormulaBlock";
-import { WorkExample } from "@/components/interactive/WorkedExample";
-import { MCQCard } from "@/components/interactive/MCQsCard";
-import { getLessonContext } from "../lesson";
-import CompleteLesson from "../completeLesson";
-import styles from "../lesson.module.css";
+import { FormulaBlock } from "@/components/learning/FormulaBlock";
+import { WorkExample } from "@/components/learning/WorkedExample";
+import { MCQCard } from "@/components/learning/MCQCard";
+import { getLessonContext } from "@/lib/lesson";
+import CompleteLesson from "@/components/lesson/CompleteLesson";
+import styles from "@/components/lesson/lesson.module.css";
 
-/* ------------------------------------------------------------------
+/*
    theory/page.tsx  -  the reading part of the lesson
    Objectives, the theory sections, common mistakes, the summary and the
    practice questions. At the end it either sends the learner to the Lab,
    or (for lessons without a lab) lets them mark the lesson complete.
-------------------------------------------------------------------- */
-
+*/
 const ARROW = <path d="M5 12h14M13 6l6 6-6 6" />;
 
 export default async function TheoryPage({
@@ -35,7 +35,9 @@ export default async function TheoryPage({
 
     return (
         <div className={styles.stack}>
-            {/* ------------------------------ objectives ------------------------------ */}
+            {lesson.videoUrl && <VideoPlayer url={lesson.videoUrl} title={lesson.title} />}
+
+            {/* Objectives section starts here */}
             {lesson.objectives && lesson.objectives.length > 0 && (
                 <div className={styles.card}>
                     <h2 className={styles.cardTitle}>Learning Objectives</h2>
@@ -47,7 +49,7 @@ export default async function TheoryPage({
                 </div>
             )}
 
-            {/* ------------------------------ contents ------------------------------ */}
+            {/* Contents section starts here */}
             {sections.length > 2 && (
                 <nav aria-label="On this page">
                     <h2 className={styles.cardTitle}>On this page</h2>
@@ -61,7 +63,7 @@ export default async function TheoryPage({
                 </nav>
             )}
 
-            {/* ------------------------------ theory sections ------------------------------ */}
+            {/* Theory sections start here */}
             {sections.map((section) => (
                 <section key={section.id} id={`section-${section.id}`} className={styles.section}>
                     <h2 className={styles.h2}>{section.title}</h2>
@@ -87,10 +89,10 @@ export default async function TheoryPage({
                 </section>
             ))}
 
-            {/* ------------------------------ common mistakes ------------------------------ */}
+            {/* Common mistakes section starts here */}
             <CommonMistakes mistakes={(lesson as any).commonMistakes} />
 
-            {/* ------------------------------ summary ------------------------------ */}
+            {/* Summary section starts here */}
             {lesson.keyTakeaways && (
                 <Callout type="tip" title="Lesson Summary">
                     <ul className={styles.list}>
@@ -101,7 +103,7 @@ export default async function TheoryPage({
                 </Callout>
             )}
 
-            {/* ------------------------------ practice questions ------------------------------ */}
+            {/* Practice questions section starts here */}
             {questions.length > 0 && (
                 <section className={styles.section}>
                     <h2 className={styles.h2}>Practice &amp; Assessment</h2>
@@ -148,7 +150,7 @@ export default async function TheoryPage({
                 </section>
             )}
 
-            {/* ------------------------------ what is next ------------------------------ */}
+            {/* What is next section starts here */}
             {hasLab ? (
                 <div className={styles.next}>
                     <div>

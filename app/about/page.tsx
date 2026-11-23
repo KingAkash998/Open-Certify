@@ -1,8 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AppShell } from "@/components/layout/AppShell"; // adjust if AppShell is a default export or already in layout.tsx
-import BookArt from "@/components/ui/BookArt";
+import BookArt from "@/components/svg/BookArt";
 import Reveal from "@/components/ui/Reveal";
 import styles from "./about.module.css";
 
@@ -12,11 +11,10 @@ export const metadata: Metadata = {
         "Open Certify is a technology learning platform built around structured paths, clear explanations, practical work, and meaningful certification.",
 };
 
-/* ------------------------------------------------------------------
+/*
    ALL THE TEXT LIVES IN THESE LISTS. Edit the words here; the layout
    below does not need to change.
-------------------------------------------------------------------- */
-
+*/
 // Icons are just lists of SVG path strings.
 const ICON = {
     book: ["M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5Z", "M12 6v13.5"],
@@ -141,7 +139,7 @@ const JOURNEY = [
     },
 ];
 
-/* ------------------------------ small pieces ------------------------------ */
+/* Small pieces section starts here */
 function Icon({ d }: { d: string[] }) {
     return (
         <svg
@@ -180,13 +178,13 @@ function Heading({
     );
 }
 
-/* --------------------------------- the page --------------------------------- */
+/* The page section starts here */
 export default function AboutPage() {
     return (
-        <AppShell>
+        <>
             <div className={styles.page}>
                 <div className={styles.wrap}>
-                    {/* ------------------------------ hero ------------------------------ */}
+                    {/* Hero section starts here */}
                     <section className={styles.hero}>
                         <div className={styles.rise}>
               <span className={styles.pill}>
@@ -220,7 +218,7 @@ export default function AboutPage() {
                         </div>
                     </section>
 
-                    {/* ------------------------------ mission + vision ------------------------------ */}
+                    {/* Mission + vision section starts here */}
                     <Reveal className={styles.section}>
                         <div className={styles.twoCol}>
                             <article className={`${styles.card} ${styles.lift}`}>
@@ -257,7 +255,7 @@ export default function AboutPage() {
                         </p>
                     </Reveal>
 
-                    {/* ------------------------------ beliefs ------------------------------ */}
+                    {/* Beliefs section starts here */}
                     <Reveal className={styles.section}>
                         <Heading
                             center
@@ -283,7 +281,7 @@ export default function AboutPage() {
                         </div>
                     </Reveal>
 
-                    {/* ------------------------------ learning paths ------------------------------ */}
+                    {/* Learning paths section starts here */}
                     <Reveal className={styles.section}>
                         <Heading
                             center
@@ -319,7 +317,7 @@ export default function AboutPage() {
                         </div>
                     </Reveal>
 
-                    {/* ------------------------------ how learning works ------------------------------ */}
+                    {/* How learning works section starts here */}
                     <Reveal className={styles.section}>
                         <Heading
                             center
@@ -341,7 +339,7 @@ export default function AboutPage() {
                         </ol>
                     </Reveal>
 
-                    {/* ------------------------------ roadmap ------------------------------ */}
+                    {/* Roadmap section starts here */}
                     <Reveal className={styles.section}>
                         <Heading center eyebrow="On our roadmap" title="Where we’re heading" />
                         <div className={styles.chips}>
@@ -356,7 +354,7 @@ export default function AboutPage() {
                         </p>
                     </Reveal>
 
-                    {/* ------------------------------ journey ------------------------------ */}
+                    {/* Journey section starts here */}
                     <Reveal className={styles.section}>
                         <Heading center eyebrow="Our journey" title="From an idea to a bigger vision" />
                         <div className={styles.timeline}>
@@ -379,7 +377,7 @@ export default function AboutPage() {
                         </div>
                     </Reveal>
 
-                    {/* ------------------------------ closing call to action ------------------------------ */}
+                    {/* Closing call to action section starts here */}
                     <Reveal className={styles.section}>
                         <div className={styles.cta}>
                             <p className={styles.eyebrow}>Join the journey</p>
@@ -401,6 +399,6 @@ export default function AboutPage() {
                     </Reveal>
                 </div>
             </div>
-        </AppShell>
+        </>
     );
 }

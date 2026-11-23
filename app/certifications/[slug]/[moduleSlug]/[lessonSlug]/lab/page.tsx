@@ -1,17 +1,16 @@
 import { notFound, redirect } from "next/navigation";
-import { getLessonContext } from "../lesson";
-import ExerciseCard from "../exerciseCard";
-import LabSummary from "../labSummary";
-import styles from "../lesson.module.css";
+import { getLessonContext } from "@/lib/lesson";
+import ExerciseCard from "@/components/lesson/ExerciseCard";
+import LabSummary from "@/components/lesson/LabSummary";
+import styles from "@/components/lesson/lesson.module.css";
 
-/* ------------------------------------------------------------------
+/*
    lab/page.tsx  -  the hands-on part of the lesson
 
    Each coding exercise has its own editor. The progress card at the top
    counts the finished exercises and completes the lesson when all are done.
    A lesson without coding exercises has no lab, so we send it to Theory.
-------------------------------------------------------------------- */
-
+*/
 export default async function LabPage({
                                           params,
                                       }: {

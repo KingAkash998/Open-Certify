@@ -6,11 +6,11 @@ export interface PageContainerProps extends React.HTMLAttributes<HTMLDivElement>
 }
 
 const maxWidthMap = {
-  sm: "max-w-screen-sm",
-  md: "max-w-screen-md",
-  lg: "max-w-screen-lg",
-  xl: "max-w-screen-xl",
-  "2xl": "max-w-screen-2xl",
+  sm: "max-w-[640px]",
+  md: "max-w-3xl",
+  lg: "max-w-5xl",
+  xl: "max-w-7xl",
+  "2xl": "max-w-[1536px]",
   "7xl": "max-w-7xl",
   full: "max-w-full",
 };

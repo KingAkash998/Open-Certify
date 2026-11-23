@@ -1,10 +1,9 @@
-/* ------------------------------------------------------------------
+/*
    about.module.css
    Plain CSS, no Tailwind needed. Class names are local to this page.
    Same look as the contact page: dark glass + gold accent.
    Change the colors in the first block to restyle the whole page.
-------------------------------------------------------------------- */
-
+*/
 .page {
     --accent: #f5a623;
     --accent-2: #ffd36b;
@@ -47,7 +46,7 @@
     margin-top: clamp(36px, 5vw, 60px);
 }
 
-/* ------------------------------ shared pieces ------------------------------ */
+/* Shared pieces styles start here */
 .eyebrow {
     margin: 0;
     color: var(--accent-2);
@@ -190,7 +189,7 @@
     outline-offset: 3px;
 }
 
-/* ------------------------------ hero ------------------------------ */
+/* Hero styles start here */
 .hero {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
@@ -265,7 +264,7 @@
     color: var(--accent);
 }
 
-/* ------------------------------ mission + vision ------------------------------ */
+/* Mission + vision styles start here */
 .twoCol {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -289,7 +288,7 @@
     line-height: 1.5;
 }
 
-/* ------------------------------ beliefs + paths ------------------------------ */
+/* Beliefs + paths styles start here */
 .grid3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -357,7 +356,7 @@
     margin-top: 18px;
 }
 
-/* ------------------------------ learning loop ------------------------------ */
+/* Learning loop styles start here */
 .loop {
     position: relative;
     display: grid;
@@ -408,7 +407,7 @@
     line-height: 1.35;
 }
 
-/* ------------------------------ roadmap chips ------------------------------ */
+/* Roadmap chips styles start here */
 .chips {
     display: flex;
     flex-wrap: wrap;
@@ -434,7 +433,7 @@
     font-size: 0.8rem;
 }
 
-/* ------------------------------ journey ------------------------------ */
+/* Journey styles start here */
 .timeline {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -470,7 +469,7 @@
     border-color: rgba(245, 166, 35, 0.55);
 }
 
-/* ------------------------------ closing call to action ------------------------------ */
+/* Closing call to action styles start here */
 .cta {
     padding: clamp(24px, 4vw, 44px) clamp(16px, 3vw, 32px);
     border-radius: 24px;
@@ -505,22 +504,7 @@
     margin-top: 20px;
 }
 
-/* ------------------------------ scroll reveal (see Reveal.tsx) ------------------------------ */
-.reveal {
-    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-}
-
-.hidden {
-    opacity: 0;
-    transform: translateY(24px);
-}
-
-.shown {
-    opacity: 1;
-    transform: none;
-}
-
-/* ------------------------------ tablets and phones ------------------------------ */
+/* Tablets and phones styles start here */
 @media (max-width: 900px) {
     .hero {
         grid-template-columns: 1fr;
@@ -574,7 +558,7 @@
     }
 }
 
-/* ------------------------------ motion (skipped for "reduce motion") ------------------------------ */
+/* Motion (skipped for "reduce motion") styles start here */
 @media (prefers-reduced-motion: no-preference) {
     .page::before {
         animation: drift 18s ease-in-out infinite alternate;

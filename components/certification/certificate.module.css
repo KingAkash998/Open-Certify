@@ -1,0 +1,138 @@
+.wrap {
+    display: grid;
+    gap: 20px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+    flex: 1 1 240px;
+}
+
+.field label {
+    font-size: 0.85rem;
+    color: hsl(var(--muted-foreground));
+}
+
+.field input {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid hsl(var(--glass-border));
+    background: hsl(var(--glass-bg-strong));
+    color: hsl(var(--foreground));
+    font: inherit;
+}
+
+.paper {
+    --ink: #1c2030;
+    --soft: #5b6074;
+    --accent: #4f46e5;
+    position: relative;
+    padding: clamp(28px, 6vw, 64px);
+    border-radius: 16px;
+    background: #fffdf8;
+    color: var(--ink);
+    text-align: center;
+    box-shadow: 0 24px 60px -24px rgba(20, 20, 60, 0.55);
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px solid #cfcbe9;
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.issuer {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+}
+
+.title {
+    margin: 14px 0 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.6rem, 4.4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.line {
+    margin: 22px 0 0;
+    color: var(--soft);
+    font-size: 0.95rem;
+}
+
+.name {
+    margin: 10px 0 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 5vw, 3rem);
+    font-style: italic;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.namePlaceholder {
+    color: #b3b6c4;
+}
+
+.course {
+    margin: 10px 0 0;
+    font-size: clamp(1.15rem, 3vw, 1.6rem);
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 22px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--soft);
+    font-size: 0.9rem;
+}
+
+.locked {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+}
+
+.bar {
+    width: 100%;
+    max-width: 420px;
+    height: 10px;
+    border-radius: 999px;
+    background: hsl(var(--border));
+    overflow: hidden;
+}
+
+.barFill {
+    height: 100%;
+    background: hsl(var(--primary));
+    transition: width 0.6s ease;
+}
+
+@media print {
+    .controls {
+        display: none;
+    }
+
+    .paper {
+        box-shadow: none;
+    }
+}

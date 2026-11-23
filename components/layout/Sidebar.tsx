@@ -28,7 +28,7 @@ export function Sidebar({
   return (
     <aside className="w-full space-y-4">
       {/* Module Overview Card */}
-      <div className="p-4 rounded-lg border border-border bg-surface text-xs space-y-1.5">
+      <div className="p-4 rounded-lg glass text-xs space-y-1.5">
         <span className="text-[10px] text-muted-foreground uppercase font-mono tracking-wider block">
           {certificationTitle}
         </span>

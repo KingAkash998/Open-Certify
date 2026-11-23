@@ -1,70 +1,59 @@
-import { Certification } from "@/types/learning";
-import { Button } from "@/components/ui/Button";
-import Arrow from "@/public/Arrow";
-import {
-  AIIcon,
-  CppIcon,
-  BackendIcon,
-  PythonIcon,
-} from "@/components/vectors/CertificationIcons";
+import Link from "next/link";
+import type { Certification } from "@/types/learning";
+import { buttonClasses } from "@/components/ui/Button";
+import ArrowRight from "@/components/svg/ArrowRight";
+import { AIIcon, BackendIcon, CppIcon, PythonIcon } from "@/components/svg/CertificationIcons";
 
-interface CertificationCardProps {
-  certification: Certification;
-  onSelect?: (id: string) => void;
-}
+type CardCertification = Pick<
+  Certification,
+  "id" | "slug" | "title" | "shortDescription" | "category" | "estimatedHours" | "totalModules" | "status"
+>;
+
 const certificationIcons: Record<string, React.FC<{ className?: string }>> = {
   "cert-ai": AIIcon,
   "cert-cpp": CppIcon,
   "cert-backend": BackendIcon,
-  "cert-python" : PythonIcon,
+  "cert-python": PythonIcon,
 };
 
-export const CertificationCard: React.FC<CertificationCardProps> = ({
-  certification,
-  onSelect,
-}) => {
-  const Icon =
-    certificationIcons[certification.id as keyof typeof certificationIcons];
-
+export function CertificationCard({ certification }: { certification: CardCertification }) {
+  const Icon = certificationIcons[certification.id];
   const isAvailable = certification.status === "available";
 
   return (
-    <div className="flex flex-col justify-between p-6 rounded-lg border border-border bg-surface transition-all hover:border-primary/50">
+    <article className="glass glass-hover flex h-full flex-col justify-between rounded-lg p-6">
       <div>
-        <div className="flex items-center justify-between mb-4">
-          <span className="px-2.5 py-1 rounded text-xs font-semibold bg-surface-muted text-muted-foreground border border-border">
+        <div className="mb-4 flex items-center justify-between">
+          <span className="rounded border border-border bg-surface-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
             {certification.category}
           </span>
-          <span className="text-xs text-muted-foreground">
-            {certification.estimatedHours} hrs estimated
-          </span>
+          <span className="text-xs text-muted-foreground">{certification.estimatedHours} hrs estimated</span>
         </div>
-        <h3 className="text-xl font-semibold mb-2 flex items-center gap-1">
-          {Icon && <Icon className="h-6 w-6 text-primaryza" />}
+
+        <h3 className="mb-2 flex items-center gap-2 text-xl font-semibold">
+          {Icon && <Icon className="h-6 w-6 shrink-0 text-primary" />}
           {certification.title}
         </h3>
-        <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-          {certification.shortDescription}
-        </p>
+        <p className="mb-6 text-sm leading-relaxed text-muted-foreground">{certification.shortDescription}</p>
       </div>
 
-      <div className="flex items-center justify-between pt-4 border-t border-border">
-        <span className="text-xs font-medium text-muted-foreground">
-          {certification.totalModules} Modules
-        </span>
-        <Button
-          className="hover:border-blue-500/50"
-          variant={isAvailable ? "primary" : "secondary"}
-          size="sm"
-          disabled={!isAvailable}
-          onClick={() => isAvailable && onSelect?.(certification.id)}>
-          {isAvailable ? (
-            <span className="flex gap-1">View Certification{<Arrow />}</span>
-          ) : (
-            "Coming Soon"
-          )}
-        </Button>
+      <div className="flex items-center justify-between border-t border-border pt-4">
+        <span className="text-xs font-medium text-muted-foreground">{certification.totalModules} Modules</span>
+
+        {isAvailable ? (
+          <Link
+            href={`/certifications/${certification.slug}`}
+            className={buttonClasses({ variant: "primary", size: "sm", className: "group gap-1" })}
+          >
+            View Certification
+            <ArrowRight />
+          </Link>
+        ) : (
+          <span className="rounded-md border border-border bg-surface-muted px-3 py-1.5 text-sm font-medium text-muted-foreground">
+            Coming Soon
+          </span>
+        )}
       </div>
-    </div>
+    </article>
   );
-};
+}

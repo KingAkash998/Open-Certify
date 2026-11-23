@@ -1,0 +1,767 @@
+/*
+   module.module.css
+   Plain CSS, no Tailwind needed. Class names are local to this page.
+   Colors come from your theme variables, so it follows
+   light / dark / midnight automatically.
+*/
+.page {
+    --p: hsl(var(--primary));
+    --fg: hsl(var(--foreground));
+    --muted: hsl(var(--muted-foreground));
+    --line: hsl(var(--border));
+    --card: hsl(var(--glass-bg));
+    --soft: hsl(var(--surface-muted));
+    --ok: hsl(var(--success));
+
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(14px, 3vw, 32px) clamp(14px, 3vw, 24px) clamp(40px, 6vw, 72px);
+}
+
+.crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.crumbs a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.crumbs a:hover {
+    color: var(--p);
+}
+
+.crumbs li + li::before {
+    content: "/";
+    margin-right: 6px;
+    opacity: 0.5;
+}
+
+.crumbs [aria-current] {
+    color: var(--fg);
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+    outline: 2px solid var(--p);
+    outline-offset: 3px;
+}
+
+/* Header card styles start here */
+.head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: clamp(16px, 3vw, 32px);
+    margin-top: 14px;
+    padding: clamp(18px, 3vw, 30px);
+    border-radius: 22px;
+    border: 1px solid hsl(var(--primary) / 0.3);
+    background:
+            radial-gradient(70% 140% at 0% 0%, hsl(var(--primary) / 0.15), transparent 70%),
+            var(--card);
+}
+
+.eyebrow {
+    margin: 0;
+    color: var(--p);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.title {
+    margin: 8px 0 0;
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.desc {
+    max-width: 38rem;
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.7;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.cta {
+    margin-top: 18px;
+}
+
+/* progress ring */
+.ringBox {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ringTrack {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 8;
+}
+
+.ringFill {
+    fill: none;
+    stroke: var(--p);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), stroke 0.3s;
+}
+
+.ringFillDone {
+    stroke: var(--ok);
+}
+
+.ringText {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+}
+
+.ringNum {
+    font-size: 1.6rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.ringSub {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.notReady {
+    opacity: 0;
+}
+
+.ready {
+    opacity: 1;
+    transition: opacity 0.35s ease-out;
+}
+
+/* Buttons styles start here */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.btn svg {
+    width: 13px;
+    height: 13px;
+    transition: transform 0.2s;
+}
+
+.btn:hover svg {
+    transform: translateX(3px);
+}
+
+.btnPrimary {
+    background: var(--p);
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 8px 22px hsl(var(--primary) / 0.28);
+}
+
+.btnPrimary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px hsl(var(--primary) / 0.4);
+}
+
+.btnGhost {
+    border-color: var(--line);
+    background: var(--soft);
+    color: var(--fg);
+}
+
+.btnGhost:hover {
+    border-color: var(--p);
+    color: var(--p);
+}
+
+.btnSmall {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+}
+
+/* Segmented progress styles start here */
+.segments {
+    display: flex;
+    gap: 4px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.seg {
+    position: relative;
+    flex: 1;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--line);
+}
+
+.seg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background: var(--ok);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.segDone::after {
+    transform: scaleX(1);
+}
+
+.segNext {
+    background: hsl(var(--primary) / 0.45);
+}
+
+.callout {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid hsl(var(--primary) / 0.3);
+    background: hsl(var(--primary) / 0.07);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.callout svg {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    color: var(--p);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.callout strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.callout span {
+    color: var(--muted);
+}
+
+/* Celebration banner styles start here */
+.done {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 18px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 1px solid hsl(var(--success) / 0.5);
+    background:
+            radial-gradient(60% 160% at 0% 50%, hsl(var(--success) / 0.18), transparent 70%),
+            var(--card);
+}
+
+.spark {
+    opacity: 0; /* only visible while the celebration animation plays */
+}
+
+.doneArt {
+    flex: 0 0 auto;
+    width: 76px;
+    height: 76px;
+    color: var(--ok);
+}
+
+.doneTitle {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.doneText {
+    margin: 4px 0 12px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+/* Lessons styles start here */
+.sectionHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: clamp(26px, 4vw, 38px);
+}
+
+.h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.linkBtn {
+    padding: 4px 2px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.linkBtn:hover {
+    color: var(--p);
+}
+
+.lessons {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.row:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    transform: translateY(-2px);
+}
+
+.rowNext {
+    border-color: hsl(var(--primary) / 0.55);
+    box-shadow: 0 10px 26px hsl(var(--primary) / 0.1);
+}
+
+.rowDone {
+    background: hsl(var(--success) / 0.05);
+    border-color: hsl(var(--success) / 0.3);
+}
+
+.check {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.check:hover {
+    color: var(--p);
+    transform: scale(1.08);
+}
+
+.check[aria-pressed="true"] {
+    color: var(--ok);
+}
+
+.check svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.checkFill {
+    fill: currentColor;
+    stroke: none;
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+.check[aria-pressed="true"] .checkFill {
+    opacity: 0.14;
+}
+
+.tick {
+    stroke: transparent;
+}
+
+.check[aria-pressed="true"] .tick {
+    stroke: currentColor;
+}
+
+.rowBody {
+    flex: 1;
+    min-width: 0;
+}
+
+.rowTop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+}
+
+.num {
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.74rem;
+}
+
+.rowTitle {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.tagNext,
+.tagDone {
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tagNext {
+    background: hsl(var(--primary) / 0.14);
+    color: var(--p);
+}
+
+.tagDone {
+    background: hsl(var(--success) / 0.14);
+    color: var(--ok);
+}
+
+.rowMeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.level {
+    padding: 1px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.easy {
+    color: hsl(var(--success));
+    border-color: hsl(var(--success) / 0.45);
+    background: hsl(var(--success) / 0.1);
+}
+
+.mid {
+    color: hsl(var(--warning));
+    border-color: hsl(var(--warning) / 0.45);
+    background: hsl(var(--warning) / 0.1);
+}
+
+.hard {
+    color: hsl(var(--danger));
+    border-color: hsl(var(--danger) / 0.45);
+    background: hsl(var(--danger) / 0.1);
+}
+
+.empty {
+    margin: 14px 0 0;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* What unlocks styles start here */
+.unlocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.unlock {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px dashed var(--line);
+    background: var(--card);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.unlockOpen {
+    border-style: solid;
+    border-color: hsl(var(--success) / 0.45);
+    background: hsl(var(--success) / 0.06);
+}
+
+.unlockIcon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--soft);
+    color: var(--muted);
+    transition: background 0.3s, color 0.3s;
+}
+
+.unlockOpen .unlockIcon {
+    background: hsl(var(--success) / 0.16);
+    color: var(--ok);
+}
+
+.unlockIcon svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.unlockTitle {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.unlockText {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+/* Previous / next module styles start here */
+.pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: clamp(26px, 4vw, 38px);
+}
+
+.pagerLink {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    color: var(--fg);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.pagerLink:hover {
+    border-color: var(--p);
+    transform: translateY(-2px);
+}
+
+.pagerNext {
+    grid-column: 2;
+    text-align: right;
+}
+
+.pagerLabel {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.pagerTitle {
+    margin: 4px 0 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* Phones and tablets styles start here */
+@media (max-width: 680px) {
+    .head {
+        grid-template-columns: 1fr;
+    }
+    .ringBox {
+        width: 96px;
+        height: 96px;
+        order: -1;
+    }
+    .ringNum {
+        font-size: 1.3rem;
+    }
+    .cta .btn {
+        width: 100%;
+    }
+    .row {
+        flex-wrap: wrap;
+        padding: 12px 14px;
+    }
+    .row .btn {
+        width: 100%;
+    }
+    .unlocks {
+        grid-template-columns: 1fr;
+    }
+    .done {
+        flex-direction: column;
+        text-align: center;
+    }
+    .pager {
+        grid-template-columns: 1fr;
+    }
+    .pagerNext {
+        grid-column: auto;
+    }
+}
+
+/* Motion (skipped for "reduce motion") styles start here */
+@media (prefers-reduced-motion: no-preference) {
+    .rise {
+        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+    .rise1 { animation-delay: 0.08s; }
+    .rise2 { animation-delay: 0.16s; }
+
+    .tick {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+    }
+    .check[aria-pressed="true"] .tick {
+        animation: draw 0.4s ease-out forwards;
+    }
+
+    .doneArt {
+        animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+    .spark {
+        animation: burst 1.1s ease-out 0.25s backwards;
+    }
+    .doneCheck {
+        stroke-dasharray: 1;
+        animation: draw 0.5s ease-out 0.35s backwards;
+    }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to   { stroke-dashoffset: 0; }
+}
+@keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+/* each spark flies out in its own direction (set with --x and --y) */
+@keyframes burst {
+    0%   { transform: translate(0, 0) scale(0.4); opacity: 0; }
+    30%  { opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; }
+}

@@ -1,30 +1,44 @@
 import type { Metadata } from "next";
-// import { Geist, Geist_Mono } from "next/font/google";
+import type { ReactNode } from "react";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/jetbrains-mono";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { DEFAULT_THEME, THEME_STORAGE_KEY } from "@/lib/theme-config";
 import "./globals.css";
 
-// const geistSans = Geist({
-//   variable: "--font-geist-sans",
-//   subsets: ["latin"],
-// });
-
-// const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
-
 export const metadata: Metadata = {
-  icons: "./favicon.ico",
-  title: "Open Certify.dev",
-  description: "Earn free, verifiavle tech certifications in Python, AI, React & more. Build your skills, take tests and get certified instantly - 100% open source.",
+  title: {
+    default: "Open Certify",
+    template: "%s | Open Certify",
+  },
+  description:
+      "Earn free, verifiable tech certifications in Python, AI, React & more. Build your skills, take tests and get certified instantly - 100% open source.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+// Runs before the page paints, so the saved theme shows from the first frame
+// and the page never flashes the wrong colors.
+const themeScript = `(function () {
+  var theme = "${DEFAULT_THEME}";
+  try {
+    var saved = localStorage.getItem("${THEME_STORAGE_KEY}");
+    if (saved === "light" || saved === "dark" || saved === "midnight") theme = saved;
+  } catch (error) {}
+  document.documentElement.setAttribute("data-theme", theme);
+})();`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
-    </html>
+      <html lang="en" data-theme={DEFAULT_THEME} suppressHydrationWarning className="h-full antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <title> Open Certify</title>
+      </head>
+      <body className="min-h-full flex flex-col">
+      <Header />
+      <main className="flex-1">{children}</main>
+      <Footer />
+      </body>
+      </html>
   );
 }

@@ -2,12 +2,13 @@ import React from "react";
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
-  variant?: "default" | "bordered" | "flat";
+  variant?: "default" | "solid" | "bordered" | "flat";
   padding?: "none" | "sm" | "md" | "lg";
 }
 
 const variantMap = {
-  default: "bg-surface border border-border shadow-sm",
+  default: "glass",
+  solid: "bg-surface border border-border shadow-sm",
   bordered: "bg-transparent border border-border",
   flat: "bg-surface-muted border-0",
 };

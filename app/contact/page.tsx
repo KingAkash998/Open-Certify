@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { AppShell } from "@/components/layout/AppShell"; // adjust if AppShell is a default export or already in layout.tsx
-import ContactForm from "@/components/ui/ContactForm";
-import GlobeArt from "@/components/ui/GlobeArt";
+import ContactForm from "@/components/forms/ContactForm";
+import GlobeArt from "@/components/svg/GlobeArt";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
@@ -11,9 +10,9 @@ export const metadata: Metadata = {
         "Have a question, partnership inquiry, or need support? Get in touch with the OpenCertify.dev team.",
 };
 
-/* ------------------------------------------------------------------
+/*
    EDIT YOUR REAL DETAILS HERE (the whole page reads from this)
-------------------------------------------------------------------- */
+*/
 const CONTACT = {
     email: "kingakash998@gmail.com",
     location: "Remote · Worldwide",
@@ -59,7 +58,7 @@ const FAQ = [
     },
 ];
 
-/* ------------------------------ small piece ------------------------------ */
+/* Small piece section starts here */
 function IconBadge({ children }: { children: ReactNode }) {
     return (
         <span className={styles.badge}>
@@ -78,14 +77,14 @@ function IconBadge({ children }: { children: ReactNode }) {
     );
 }
 
-/* --------------------------------- the page --------------------------------- */
+/* The page section starts here */
 export default function ContactPage() {
     return (
-        <AppShell>
+        <>
             <div className={styles.page}>
                 <div className={`${styles.frame} ${styles.rise}`}>
                     <div className={styles.grid}>
-                        {/* ------------------------------ left card ------------------------------ */}
+                        {/* Left card section starts here */}
                         <aside className={`${styles.card} ${styles.info}`}>
                             <h1 className={styles.title}>
                                 Let’s <span>Talk</span>
@@ -151,14 +150,14 @@ export default function ContactPage() {
                             </div>
                         </aside>
 
-                        {/* ------------------------------ right card ------------------------------ */}
+                        {/* Right card section starts here */}
                         <section className={`${styles.card} ${styles.riseLate}`}>
                             <ContactForm fallbackEmail={CONTACT.email} />
                         </section>
                     </div>
                 </div>
 
-                {/* ------------------------------ quick answers ------------------------------ */}
+                {/* Quick answers section starts here */}
                 <section className={styles.faq}>
                     <h2 className={styles.faqTitle}>Quick answers</h2>
                     {FAQ.map((item) => (
@@ -183,6 +182,6 @@ export default function ContactPage() {
                     ))}
                 </section>
             </div>
-        </AppShell>
+        </>
     );
 }

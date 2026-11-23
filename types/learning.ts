@@ -1,4 +1,3 @@
-
 export type CertificationCategory =
   | "AI"
   | "Backend"
@@ -7,6 +6,7 @@ export type CertificationCategory =
   | "Python"
   | "Systems";
 
+export type CertificationStatus = "available" | "coming-soon";
 
 export interface Formula {
   name: string;
@@ -15,7 +15,7 @@ export interface Formula {
 }
 
 export interface CodeExample {
-  language: 'python' | 'text' | 'bash';
+  language: "python" | "text" | "bash";
   title: string;
   code: string;
   expectedOutput?: string;
@@ -45,12 +45,12 @@ export interface LessonQuizQuestion {
   id: string;
   question: string;
   type:
-    | 'multiple-choice'
-    | 'short-answer'
-    | 'coding'
-    | 'calculation'
-    | 'code-output'
-    | 'debugging';
+    | "multiple-choice"
+    | "short-answer"
+    | "coding"
+    | "calculation"
+    | "code-output"
+    | "debugging";
   options?: string[];
   answer: string;
   explanation: string;
@@ -76,21 +76,19 @@ export interface CommonMistake {
   example?: string;
 }
 
-// ---------------------------------------------------------------------------
-// Core Hierarchy (Lesson -> Module -> Certification)
-// ---------------------------------------------------------------------------
-
 export interface Lesson {
   id: string;
   slug: string;
   title: string;
   durationMinutes: number;
-  difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
+  difficulty: "Beginner" | "Intermediate" | "Advanced";
   objectives: string[];
 
-  // Optional enriched fields
+  // A YouTube link for the lesson, for example https://www.youtube.com/watch?v=VIDEO_ID
+  videoUrl?: string;
+
   overview?: string;
-  practiceQuestions?: string[];
+  prerequisites?: string[];
   theory?: TheorySection[];
   keyTakeaways?: string[];
   quizQuestions?: LessonQuizQuestion[];
@@ -117,49 +115,46 @@ export interface Certification {
   title: string;
   shortDescription: string;
   fullDescription: string;
-  category?: CertificationCategory;
+  category: CertificationCategory;
   estimatedHours: number;
   totalModules: number;
-  status: 'available' | 'coming-soon' | string;
-  iconName: 'code' | string;
+  status: CertificationStatus;
+  iconName: string;
   modules: Module[];
 }
 
-// ---------------------------------------------------------------------------
-// Standalone Practice & Assessment Schemas (Legacy/Global arrays)
-// ---------------------------------------------------------------------------
+// Lightweight versions of the data above. They hold only what the pages
+// need to draw lists and menus, so the full lesson content stays on the server.
 
-export interface MCQOption {
+export interface LessonOutline {
   id: string;
-  text: string;
-  isCorrect: boolean;
-}
-
-export interface PracticeQuestion {
-  id: string;
-  lessonId: string;
-  type: 'mcq';
-  prompt: string;
-  options: MCQOption[];
-  explanation: string;
-}
-
-export interface CodeExerciseData {
-  id: string;
+  slug: string;
   title: string;
-  instructions: string;
-  initialCode: string;
-  hint: string;
-  expectedOutput: string;
+  difficulty: string;
+  durationMinutes: number;
+  overview: string;
+  hasVideo: boolean;
 }
 
-export interface CodeChallenge {
+export interface ModuleOutline {
   id: string;
-  lessonId: string;
+  slug: string;
   title: string;
-  prompt: string;
-  starterCode: string;
-  solutionCode: string;
-  testCases: CodeExerciseData[];
-  hints: string[];
+  description: string;
+  order: number;
+  labsCount: number;
+  lessons: LessonOutline[];
+}
+
+export interface CertificationOutline {
+  id: string;
+  slug: string;
+  title: string;
+  shortDescription: string;
+  fullDescription: string;
+  category: CertificationCategory;
+  estimatedHours: number;
+  totalModules: number;
+  status: CertificationStatus;
+  modules: ModuleOutline[];
 }
