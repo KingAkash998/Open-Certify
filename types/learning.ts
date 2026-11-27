@@ -44,6 +44,10 @@ export interface TheorySection {
 export interface LessonQuizQuestion {
   id: string;
   question: string;
+  // Which part of a split lesson this question belongs to (1 is the first part)
+  part?: number;
+  // Other answers that count as correct, for short answers and code output
+  acceptedAnswers?: string[];
   type:
     | "multiple-choice"
     | "short-answer"
@@ -53,18 +57,6 @@ export interface LessonQuizQuestion {
     | "debugging";
   options?: string[];
   answer: string;
-  explanation: string;
-}
-
-export interface CodingExercise {
-  id: string;
-  title: string;
-  problem: string;
-  requirements: string[];
-  starterCode?: string;
-  expectedBehavior: string;
-  hints?: string[];
-  solution: string;
   explanation: string;
 }
 
@@ -89,12 +81,42 @@ export interface Lesson {
 
   overview?: string;
   prerequisites?: string[];
+
+  // Set when a long lesson was split: all parts share the same partOf value
+  partOf?: string;
+  partIndex?: number;
+  partCount?: number;
+
   theory?: TheorySection[];
   keyTakeaways?: string[];
   quizQuestions?: LessonQuizQuestion[];
-  codingExercises?: CodingExercise[];
   commonMistakes?: CommonMistake[];
   furtherLearning?: string[];
+}
+
+export interface LabTest {
+  name?: string;
+  stdin?: string;
+  expected: string;
+  hidden?: boolean;
+}
+
+// A small real-world project that comes after the lessons that teach what it needs
+export interface Lab {
+  id: string;
+  slug: string;
+  afterLesson: string;
+  title: string;
+  overview: string;
+  difficulty: "Beginner" | "Intermediate" | "Advanced";
+  estimatedMinutes: number;
+  language: string;
+  scenario?: string;
+  requirements: string[];
+  starterCode: string;
+  hints?: string[];
+  solution?: string;
+  tests: LabTest[];
 }
 
 export interface Module {
@@ -107,6 +129,7 @@ export interface Module {
   labsCount: number;
   projectsCount: number;
   lessons: Lesson[];
+  labs?: Lab[];
 }
 
 export interface Certification {
@@ -128,6 +151,10 @@ export interface Certification {
 
 export interface LessonOutline {
   id: string;
+  // A lab is listed in the same order as the lessons, so progress and navigation treat both alike
+  kind: "lesson" | "lab";
+  partIndex?: number;
+  partCount?: number;
   slug: string;
   title: string;
   difficulty: string;
@@ -158,3 +185,8 @@ export interface CertificationOutline {
   status: CertificationStatus;
   modules: ModuleOutline[];
 }
+
+// What a browser is allowed to receive: the questions, never the answers.
+export type PublicQuizQuestion = Omit<LessonQuizQuestion, "answer" | "acceptedAnswers" | "explanation" | "part">;
+export type PublicLesson = Omit<Lesson, "quizQuestions"> & { quizQuestions: PublicQuizQuestion[] };
+export type PublicLab = Omit<Lab, "solution">;

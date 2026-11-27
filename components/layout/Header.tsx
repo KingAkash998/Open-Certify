@@ -7,6 +7,7 @@ import { Menu, Search, X } from "lucide-react";
 import { Logo } from "@/components/svg/Logo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { buttonClasses } from "@/components/ui/Button";
+import { AccountMenu, MobileAccountLinks } from "@/components/layout/AccountMenu";
 
 const NAV_LINKS = [
   { href: "/certifications", label: "Certifications" },
@@ -75,18 +76,12 @@ export function Header() {
           <Link
             href="/search"
             aria-label="Search lessons and certifications"
-            className={`${buttonClasses({variant: "ghost"})}flex gap-1 items-center justify-between `}
+            className={buttonClasses({ variant: "ghost", size: "icon" })}
           >
             <Search className="h-4 w-4" aria-hidden="true" />
-            <p className="text-sm hidden md:flex">Search</p>
           </Link>
           <ThemeToggle />
-          <Link
-            href="/login"
-            className={buttonClasses({ variant: "outline", size: "sm", className: "hidden sm:inline-flex ml-1" })}
-          >
-            Sign in
-          </Link>
+          <AccountMenu />
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
@@ -113,13 +108,7 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/login"
-            onClick={() => setMenuOpen(false)}
-            className="rounded-md px-3 py-2.5 text-sm font-medium text-primary hover:bg-surface-muted"
-          >
-            Sign in
-          </Link>
+          <MobileAccountLinks onNavigate={() => setMenuOpen(false)} />
         </nav>
       )}
     </header>

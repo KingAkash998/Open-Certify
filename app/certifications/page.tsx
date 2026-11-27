@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ALL_CERTIFICATIONS } from "@/data";
+import { getCertificationList } from "@/lib/content";
 import { CertificationCard } from "@/components/learning/CertificationCard";
 import { PageContainer } from "@/components/layout/PageContainer";
 
@@ -8,7 +8,11 @@ export const metadata: Metadata = {
   description: "Explore the learning tracks and pick one to start.",
 };
 
-export default function CertificationsPage() {
+export const revalidate = 60;
+
+export default async function CertificationsPage() {
+  const certifications = await getCertificationList();
+
   return (
     <PageContainer maxWidth="7xl" className="py-10 space-y-8">
       <div>
@@ -19,7 +23,7 @@ export default function CertificationsPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {ALL_CERTIFICATIONS.map((cert) => (
+        {certifications.map((cert) => (
           <CertificationCard key={cert.id} certification={cert} />
         ))}
       </div>

@@ -16,8 +16,8 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 const variantMap = {
   primary: "bg-primary/10 text-primary border-primary/20",
   secondary: "bg-surface-muted text-muted-foreground border-border",
-  success: "bg-emerald-500/10 text-emerald-500 border-emerald-500/20",
-  warning: "bg-amber-500/10 text-amber-500 border-amber-500/20",
+  success: "bg-success/10 text-success border-success/25",
+  warning: "bg-warning/10 text-warning border-warning/25",
   danger: "bg-rose-500/10 text-rose-500 border-rose-500/20",
   outline: "bg-transparent text-foreground border-border",
   default: "bg-muted text-foreground",

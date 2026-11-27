@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import StartSign from "@/components/svg/PlayIcon";
-import { clearPrefix, lessonKey, toggleComplete, useProgress } from "@/features/progress/progress";
+import { lessonKey, useProgress } from "@/features/progress/progress";
 import styles from "./module.module.css";
 
 /*
@@ -70,12 +70,6 @@ export default function ModuleView({ data }: { data: ModuleViewData }) {
     // the main button: Start, Continue or Review
     const target = complete ? lessons[0] : lessons[Math.max(nextIndex, 0)];
     const ctaLabel = complete ? "Review module" : done === 0 ? "Start module" : "Continue";
-
-    const resetModule = () => {
-        if (window.confirm("Reset your progress for this module? This cannot be undone.")) {
-            clearPrefix(`${certSlug}/${moduleSlug}/`);
-        }
-    };
 
     return (
         <div className={styles.page}>
@@ -218,8 +212,8 @@ export default function ModuleView({ data }: { data: ModuleViewData }) {
                 <div>
                     <strong>Module Overview</strong>
                     <span>
-            Complete lessons sequentially to unlock hands-on labs and the final assessment for this
-            module. Tick a lesson to mark it as completed.
+            Finish each lesson by answering its questions correctly, and each lab by passing every test.
+            Lessons complete themselves when you do.
           </span>
                 </div>
             </div>
@@ -227,11 +221,6 @@ export default function ModuleView({ data }: { data: ModuleViewData }) {
             {/* Lessons section starts here */}
             <div className={styles.sectionHead}>
                 <h2 className={styles.h2}>Lessons</h2>
-                {done > 0 && (
-                    <button type="button" className={styles.linkBtn} onClick={resetModule}>
-                        Reset module progress
-                    </button>
-                )}
             </div>
 
             {total === 0 ? (
@@ -247,19 +236,18 @@ export default function ModuleView({ data }: { data: ModuleViewData }) {
                                 key={lesson.id}
                                 className={`${styles.row} ${isDone ? styles.rowDone : ""} ${isNext ? styles.rowNext : ""}`}
                             >
-                                <button
-                                    type="button"
+                                <span
                                     className={styles.check}
-                                    aria-pressed={isDone}
-                                    aria-label={isDone ? `Mark “${title}” as not completed` : `Mark “${title}” as completed`}
-                                    onClick={() => toggleComplete(keys[i])}
+                                    role="img"
+                                    aria-label={isDone ? `“${title}” is completed` : `“${title}” is not completed yet`}
+                                    data-done={isDone}
                                 >
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
                                         <circle className={styles.checkFill} cx="12" cy="12" r="10" />
                                         <circle cx="12" cy="12" r="10" />
                                         <path className={styles.tick} pathLength={1} d="m7.5 12.5 3 3 6-6.5" />
                                     </svg>
-                                </button>
+                                </span>
 
                                 <div className={styles.rowBody}>
                                     <div className={styles.rowTop}>

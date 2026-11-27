@@ -1,0 +1,119 @@
+{
+  "variables-types-object-model": [
+    {
+      "id": "ce-01-01-1",
+      "title": "Predict and Verify Aliasing",
+      "problem": "Write a short script that demonstrates aliasing: create a list, assign it to a second variable, mutate the list through the second variable, and print both variables to show the change is visible through both.",
+      "requirements": [
+        "Create a list bound to a variable named original",
+        "Assign original to a second variable named alias",
+        "Append a new item to the list using alias",
+        "Print both variables and confirm they show the same contents"
+      ],
+      "starterCode": "original = [1, 2, 3]\n# TODO: create alias, mutate through it, and print both\n",
+      "expectedBehavior": "Both original and alias should print the same, updated list, since they refer to the same object.",
+      "hints": [
+        "Remember that alias = original does not copy the list.",
+        "Use .append() to add an item in place."
+      ],
+      "solution": "original = [1, 2, 3]\nalias = original\nalias.append(4)\nprint(original)\nprint(alias)\n",
+      "explanation": "Because alias and original point to the same list object, mutating it through alias is visible when printing original as well."
+    }
+  ],
+  "memory-management-refcounting-gc": [
+    {
+      "id": "ce-01-02-1",
+      "title": "Detecting a Reference Cycle",
+      "problem": "Write a function `creates_cycle(a, b)` that sets a.next = b and b.prev = a on two simple objects with `next`/`prev` attributes, then returns True to confirm a cycle now exists conceptually.",
+      "requirements": [
+        "Define a Node class with next and prev attributes initialized to None",
+        "Link the two given nodes into a cycle (a -> b and b -> a)",
+        "Return True after linking"
+      ],
+      "starterCode": "class Node:\n    def __init__(self):\n        self.next = None\n        self.prev = None\n\ndef creates_cycle(a, b):\n    # TODO: link a and b into a cycle and return True\n    pass\n",
+      "expectedBehavior": "creates_cycle(Node(), Node()) returns True, and afterwards each node references the other.",
+      "hints": [
+        "A cycle just means two objects hold references back to each other.",
+        "You don't need the gc module for this — just the attribute assignments."
+      ],
+      "solution": "class Node:\n    def __init__(self):\n        self.next = None\n        self.prev = None\n\ndef creates_cycle(a, b):\n    a.next = b\n    b.prev = a\n    return True\n",
+      "explanation": "Setting a.next = b and b.prev = a gives each object a reference to the other, which is exactly what a reference cycle looks like in memory."
+    }
+  ],
+  "control-flow-iteration-protocols": [
+    {
+      "id": "ce-01-03-1",
+      "title": "Custom Range Iterator",
+      "problem": "Implement a class StepRange that supports iteration like `for x in StepRange(0, 10, 2)`, yielding 0, 2, 4, 6, 8.",
+      "requirements": [
+        "Implement __iter__ on the class",
+        "Yield values starting at start, incrementing by step, while less than stop"
+      ],
+      "starterCode": "class StepRange:\n    def __init__(self, start, stop, step):\n        self.start = start\n        self.stop = stop\n        self.step = step\n\n    def __iter__(self):\n        # TODO\n        pass\n",
+      "expectedBehavior": "list(StepRange(0, 10, 2)) returns [0, 2, 4, 6, 8]",
+      "hints": [
+        "__iter__ can itself be a generator function using yield.",
+        "Make sure the loop condition stops before reaching stop."
+      ],
+      "solution": "class StepRange:\n    def __init__(self, start, stop, step):\n        self.start = start\n        self.stop = stop\n        self.step = step\n\n    def __iter__(self):\n        current = self.start\n        while current < self.stop:\n            yield current\n            current += self.step\n",
+      "explanation": "Using yield inside __iter__ turns the method into a generator, which automatically satisfies the iterator protocol without writing __next__ by hand."
+    }
+  ],
+  "functions-scope-closures": [
+    {
+      "id": "ce-01-04-1",
+      "title": "Fix the Mutable Default",
+      "problem": "The function below accumulates entries across calls due to a mutable default argument bug. Fix it so each call starts with a fresh list unless one is explicitly provided.",
+      "requirements": [
+        "Replace the mutable default with None",
+        "Create a fresh list inside the function body only when needed"
+      ],
+      "starterCode": "def add_entry(entry, log=[]):\n    log.append(entry)\n    return log\n",
+      "expectedBehavior": "add_entry(\"a\") followed by add_entry(\"b\") should return [\"b\"] for the second call, not [\"a\", \"b\"].",
+      "hints": [
+        "Use None as the sentinel default instead of a mutable object.",
+        "Create the real default inside the function body."
+      ],
+      "solution": "def add_entry(entry, log=None):\n    if log is None:\n        log = []\n    log.append(entry)\n    return log\n",
+      "explanation": "With None as the default, each call that does not supply its own log builds a brand-new list, eliminating the shared-state bug."
+    }
+  ],
+  "error-handling-exception-design": [
+    {
+      "id": "ce-01-05-1",
+      "title": "Custom Exception Hierarchy",
+      "problem": "Define a base exception ValidationError, and two subclasses MissingFieldError and InvalidTypeError. Write validate(data) that raises MissingFieldError if \"name\" is missing, or InvalidTypeError if data[\"name\"] is not a str.",
+      "requirements": [
+        "ValidationError should subclass Exception",
+        "MissingFieldError and InvalidTypeError should subclass ValidationError",
+        "validate should check for the missing field before checking the type"
+      ],
+      "starterCode": "class ValidationError(Exception):\n    pass\n\n# TODO: define MissingFieldError and InvalidTypeError\n\ndef validate(data):\n    # TODO\n    pass\n",
+      "expectedBehavior": "validate({\"name\": \"Ada\"}) returns True; validate({}) raises MissingFieldError; validate({\"name\": 5}) raises InvalidTypeError.",
+      "hints": [
+        "Subclass Exception (or your base error) to build a hierarchy.",
+        "Check for key presence before checking the type."
+      ],
+      "solution": "class ValidationError(Exception):\n    pass\n\nclass MissingFieldError(ValidationError):\n    pass\n\nclass InvalidTypeError(ValidationError):\n    pass\n\ndef validate(data):\n    if \"name\" not in data:\n        raise MissingFieldError(\"name is required\")\n    if not isinstance(data[\"name\"], str):\n        raise InvalidTypeError(\"name must be a string\")\n    return True\n",
+      "explanation": "This hierarchy lets calling code catch ValidationError broadly, or MissingFieldError / InvalidTypeError specifically, depending on how precise the handling needs to be."
+    }
+  ],
+  "modules-packages-import-system": [
+    {
+      "id": "ce-01-06-1",
+      "title": "Public API with __all__",
+      "problem": "Given module-level functions public_fn and _private_fn, write the __all__ list so that \"from mymodule import *\" only exposes public_fn.",
+      "requirements": [
+        "Define __all__ as a list containing only the public name"
+      ],
+      "starterCode": "def public_fn():\n    return \"public\"\n\ndef _private_fn():\n    return \"private\"\n\n# TODO: define __all__\n",
+      "expectedBehavior": "\"_private_fn\" in __all__ is False; \"public_fn\" in __all__ is True.",
+      "hints": [
+        "__all__ is just a list of strings naming the public symbols.",
+        "It only affects 'import *', not explicit imports."
+      ],
+      "solution": "def public_fn():\n    return \"public\"\n\ndef _private_fn():\n    return \"private\"\n\n__all__ = [\"public_fn\"]\n",
+      "explanation": "Listing only \"public_fn\" in __all__ ensures wildcard imports of this module only bring in the intended public function."
+    }
+  ]
+}

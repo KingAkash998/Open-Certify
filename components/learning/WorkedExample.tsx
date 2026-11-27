@@ -28,7 +28,7 @@ export function WorkExample({ example, exampleNumber }: WorkExampleProps) {
         <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">
           Problem
         </span>
-        <p className="text-xs text-white/50 leading-relaxed font-mono bg-zinc-950 overflow-x-auto p-2.5 rounded whitespace-pre border border-white/30 ">
+        <p className="text-xs text-code-foreground leading-relaxed font-mono bg-code-background overflow-x-auto p-2.5 rounded whitespace-pre border border-border">
           {example.code}
         </p>
       </div>
@@ -38,7 +38,7 @@ export function WorkExample({ example, exampleNumber }: WorkExampleProps) {
         <span className="text-[11px] font-semibold text-primary uppercase tracking-wider block">
           Expected Output
         </span>
-        <pre className="p-3 bg-zinc-950 text-emerald-400 font-mono text-xs rounded border border-zinc-800 overflow-x-auto whitespace-pre-wrap">
+        <pre className="p-3 bg-code-background text-code-foreground font-mono text-xs rounded border border-border overflow-x-auto whitespace-pre-wrap">
           <code>{example.expectedOutput}</code>
         </pre>
       </div>

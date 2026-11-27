@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAllOutlines } from "@/lib/outline";
+import { getAllOutlines } from "@/lib/content";
 import DashboardView from "@/components/dashboard/DashboardView";
 
 export const metadata: Metadata = {
@@ -7,6 +7,6 @@ export const metadata: Metadata = {
   description: "See your progress and continue where you left off.",
 };
 
-export default function DashboardPage() {
-  return <DashboardView certifications={getAllOutlines()} />;
+export default async function DashboardPage() {
+  return <DashboardView certifications={await getAllOutlines()} />;
 }

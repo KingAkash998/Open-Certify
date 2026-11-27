@@ -1,4 +1,5 @@
 import type { Module } from "@/types/learning";
+import { pythonModule01Labs } from "./labs-01-core-fundamentals";
 
 export const pythonModule01: Module = {
     id: 'mod-py-01',
@@ -139,60 +140,44 @@ export const pythonModule01: Module = {
             ],
             quizQuestions: [
                 {
-                    id: 'lq-01-01-1',
-                    question:
-                        "After running `a = [1, 2]` and `b = a`, what does `a is b` return, and why?",
-                    type: 'short-answer',
-                    answer:
-                        'True, because b was assigned the same list object as a, not a copy of it.',
-                    explanation:
-                        'Assignment binds a new name to an existing object rather than duplicating it, so both names refer to the same list in memory.',
-                },
-                {
-                    id: 'lq-01-01-2',
-                    question:
-                        "What will this code print?\n\nx = (1, 2, 3)\ny = (1, 2, 3)\nprint(x == y, x is y)",
-                    type: 'code-output',
-                    answer: 'True False',
-                    explanation:
-                        'The tuples have equal contents, so == is True. They were created separately, so they are different objects, and is is False.',
-                },
-                {
-                    id: 'lq-01-01-3',
-                    question:
-                        'Which of the following types is immutable?',
-                    type: 'multiple-choice',
-                    options: ['list', 'dict', 'tuple', 'set'],
-                    answer: 'tuple',
-                    explanation:
-                        'Tuples cannot be changed after creation — there is no method that adds or removes elements in place. Lists, dicts, and sets are all mutable.',
-                },
-            ],
-            codingExercises: [
-                {
-                    id: 'ce-01-01-1',
-                    title: 'Predict and Verify Aliasing',
-                    problem:
-                        'Write a short script that demonstrates aliasing: create a list, assign it to a second variable, mutate the list through the second variable, and print both variables to show the change is visible through both.',
-                    requirements: [
-                        'Create a list bound to a variable named original',
-                        'Assign original to a second variable named alias',
-                        'Append a new item to the list using alias',
-                        'Print both variables and confirm they show the same contents',
+                    id: "lq-01-01-1",
+                    type: "multiple-choice",
+                    question: "After running `a = [1, 2]` and `b = a`, what does `a is b` return, and why?",
+                    options: [
+                        "False, because b is a copy of a",
+                        "True, because b refers to the same list object as a",
+                        "True, because both lists contain the same values",
+                        "False, because lists are immutable"
                     ],
-                    starterCode:
-                        'original = [1, 2, 3]\n# TODO: create alias, mutate through it, and print both\n',
-                    expectedBehavior:
-                        'Both original and alias should print the same, updated list, since they refer to the same object.',
-                    hints: [
-                        'Remember that alias = original does not copy the list.',
-                        'Use .append() to add an item in place.',
-                    ],
-                    solution:
-                        'original = [1, 2, 3]\nalias = original\nalias.append(4)\nprint(original)\nprint(alias)\n',
-                    explanation:
-                        'Because alias and original point to the same list object, mutating it through alias is visible when printing original as well.',
+                    answer: "True, because b refers to the same list object as a",
+                    explanation: "Assignment binds a new name to an existing object rather than duplicating it, so both names refer to the same list in memory.",
+                    part: 1
                 },
+                {
+                    id: "lq-01-01-2",
+                    type: "code-output",
+                    question: "What will this code print?\n\nx = (1, 2, 3)\ny = (1, 2, 3)\nprint(x == y, x is y)",
+                    answer: "True False",
+                    acceptedAnswers: [
+                        "True False"
+                    ],
+                    explanation: "The tuples have equal contents, so == is True. They were created separately, so they are different objects, and is is False.",
+                    part: 2
+                },
+                {
+                    id: "lq-01-01-3",
+                    type: "multiple-choice",
+                    question: "Which of the following types is immutable?",
+                    options: [
+                        "list",
+                        "dict",
+                        "tuple",
+                        "set"
+                    ],
+                    answer: "tuple",
+                    explanation: "Tuples cannot be changed after creation — there is no method that adds or removes elements in place. Lists, dicts, and sets are all mutable.",
+                    part: 2
+                }
             ],
             commonMistakes: [
                 {
@@ -338,55 +323,33 @@ export const pythonModule01: Module = {
             ],
             quizQuestions: [
                 {
-                    id: 'lq-01-02-1',
-                    question:
-                        'Why does an object with a reference count of zero get freed immediately, without waiting for a garbage collection pass?',
-                    type: 'short-answer',
-                    answer:
-                        'Because reference counting itself detects the moment nothing references the object anymore, so CPython can free it right away — no scanning is needed.',
-                    explanation:
-                        'Reference counting is incremental and immediate; the separate cyclic garbage collector is only needed for the cases reference counting cannot resolve on its own.',
-                },
-                {
-                    id: 'lq-01-02-2',
-                    question:
-                        'Two objects reference each other and nothing else references either of them. What is required to free them?',
-                    type: 'multiple-choice',
+                    id: "lq-01-02-1",
+                    type: "multiple-choice",
+                    question: "Why does an object with a reference count of zero get freed immediately, without waiting for a garbage collection pass?",
                     options: [
-                        'Nothing — reference counting frees them automatically once their count is nonzero',
-                        'The cyclic garbage collector must detect the cycle and break it',
-                        'They can never be freed',
-                        'Calling del on one of them is always sufficient',
+                        "Reference counting notices the count reached zero, so the object is freed at once",
+                        "The garbage collector runs after every statement and frees it",
+                        "Python frees objects only when the program exits",
+                        "The operating system frees the object immediately"
                     ],
-                    answer: 'The cyclic garbage collector must detect the cycle and break it',
-                    explanation:
-                        'Since each object still references the other, their counts never reach zero on their own; only a cycle-aware collector can recognize the pair as unreachable garbage.',
+                    answer: "Reference counting notices the count reached zero, so the object is freed at once",
+                    explanation: "Reference counting is incremental and immediate; the separate cyclic garbage collector is only needed for the cases reference counting cannot resolve on its own.",
+                    part: 1
                 },
-            ],
-            codingExercises: [
                 {
-                    id: 'ce-01-02-1',
-                    title: 'Detecting a Reference Cycle',
-                    problem:
-                        'Write a function `creates_cycle(a, b)` that sets a.next = b and b.prev = a on two simple objects with `next`/`prev` attributes, then returns True to confirm a cycle now exists conceptually.',
-                    requirements: [
-                        'Define a Node class with next and prev attributes initialized to None',
-                        'Link the two given nodes into a cycle (a -> b and b -> a)',
-                        'Return True after linking',
+                    id: "lq-01-02-2",
+                    type: "multiple-choice",
+                    question: "Two objects reference each other and nothing else references either of them. What is required to free them?",
+                    options: [
+                        "Nothing — reference counting frees them automatically once their count is nonzero",
+                        "The cyclic garbage collector must detect the cycle and break it",
+                        "They can never be freed",
+                        "Calling del on one of them is always sufficient"
                     ],
-                    starterCode:
-                        'class Node:\n    def __init__(self):\n        self.next = None\n        self.prev = None\n\ndef creates_cycle(a, b):\n    # TODO: link a and b into a cycle and return True\n    pass\n',
-                    expectedBehavior:
-                        'creates_cycle(Node(), Node()) returns True, and afterwards each node references the other.',
-                    hints: [
-                        'A cycle just means two objects hold references back to each other.',
-                        "You don't need the gc module for this — just the attribute assignments.",
-                    ],
-                    solution:
-                        'class Node:\n    def __init__(self):\n        self.next = None\n        self.prev = None\n\ndef creates_cycle(a, b):\n    a.next = b\n    b.prev = a\n    return True\n',
-                    explanation:
-                        'Setting a.next = b and b.prev = a gives each object a reference to the other, which is exactly what a reference cycle looks like in memory.',
-                },
+                    answer: "The cyclic garbage collector must detect the cycle and break it",
+                    explanation: "Since each object still references the other, their counts never reach zero on their own; only a cycle-aware collector can recognize the pair as unreachable garbage.",
+                    part: 2
+                }
             ],
             commonMistakes: [
                 {
@@ -536,47 +499,27 @@ export const pythonModule01: Module = {
             ],
             quizQuestions: [
                 {
-                    id: 'lq-01-03-1',
-                    question:
-                        'What exception does an iterator raise to signal that it has no more values?',
-                    type: 'short-answer',
-                    answer: 'StopIteration',
-                    explanation:
-                        'A for loop calls next() repeatedly and stops the loop as soon as it catches a StopIteration exception from the iterator.',
+                    id: "lq-01-03-1",
+                    type: "short-answer",
+                    question: "What exception does an iterator raise to signal that it has no more values?",
+                    answer: "StopIteration",
+                    acceptedAnswers: [
+                        "StopIteration"
+                    ],
+                    explanation: "A for loop calls next() repeatedly and stops the loop as soon as it catches a StopIteration exception from the iterator.",
+                    part: 1
                 },
                 {
-                    id: 'lq-01-03-2',
-                    question:
-                        'What is printed by: `for i, ch in enumerate("ab", start=5): print(i, ch)`',
-                    type: 'code-output',
-                    answer: '5 a\n6 b',
-                    explanation:
-                        'enumerate with start=5 begins counting from 5 instead of 0, pairing each index with the corresponding character of the string.',
-                },
-            ],
-            codingExercises: [
-                {
-                    id: 'ce-01-03-1',
-                    title: 'Custom Range Iterator',
-                    problem:
-                        'Implement a class StepRange that supports iteration like `for x in StepRange(0, 10, 2)`, yielding 0, 2, 4, 6, 8.',
-                    requirements: [
-                        'Implement __iter__ on the class',
-                        'Yield values starting at start, incrementing by step, while less than stop',
+                    id: "lq-01-03-2",
+                    type: "code-output",
+                    question: "What is printed by: `for i, ch in enumerate(\"ab\", start=5): print(i, ch)`",
+                    answer: "5 a\n6 b",
+                    acceptedAnswers: [
+                        "5 a 6 b"
                     ],
-                    starterCode:
-                        'class StepRange:\n    def __init__(self, start, stop, step):\n        self.start = start\n        self.stop = stop\n        self.step = step\n\n    def __iter__(self):\n        # TODO\n        pass\n',
-                    expectedBehavior:
-                        'list(StepRange(0, 10, 2)) returns [0, 2, 4, 6, 8]',
-                    hints: [
-                        '__iter__ can itself be a generator function using yield.',
-                        'Make sure the loop condition stops before reaching stop.',
-                    ],
-                    solution:
-                        'class StepRange:\n    def __init__(self, start, stop, step):\n        self.start = start\n        self.stop = stop\n        self.step = step\n\n    def __iter__(self):\n        current = self.start\n        while current < self.stop:\n            yield current\n            current += self.step\n',
-                    explanation:
-                        'Using yield inside __iter__ turns the method into a generator, which automatically satisfies the iterator protocol without writing __next__ by hand.',
-                },
+                    explanation: "enumerate with start=5 begins counting from 5 instead of 0, pairing each index with the corresponding character of the string.",
+                    part: 2
+                }
             ],
             commonMistakes: [
                 {
@@ -739,48 +682,33 @@ export const pythonModule01: Module = {
             ],
             quizQuestions: [
                 {
-                    id: 'lq-01-04-1',
-                    question: 'In the LEGB rule, what does the "E" stand for?',
-                    type: 'multiple-choice',
-                    options: ['External', 'Enclosing', 'Exception', 'Evaluated'],
-                    answer: 'Enclosing',
-                    explanation:
-                        'LEGB is Local, Enclosing, Global, Built-in — the order Python searches scopes when resolving a name.',
+                    id: "lq-01-04-1",
+                    type: "multiple-choice",
+                    question: "In the LEGB rule, what does the \"E\" stand for?",
+                    options: [
+                        "External",
+                        "Enclosing",
+                        "Exception",
+                        "Evaluated"
+                    ],
+                    answer: "Enclosing",
+                    explanation: "LEGB is Local, Enclosing, Global, Built-in — the order Python searches scopes when resolving a name.",
+                    part: 1
                 },
                 {
-                    id: 'lq-01-04-2',
-                    question:
-                        'Why is `def f(bucket=[]):` considered dangerous, and how do you fix it?',
-                    type: 'short-answer',
-                    answer:
-                        'The empty list is created once at function-definition time and shared across all calls that use the default, causing state to leak between calls. Fix it by defaulting to None and creating a new list inside the function body when bucket is None.',
-                    explanation:
-                        'This is one of the most common real-world Python bugs, and the None-sentinel pattern is the standard, idiomatic fix.',
-                },
-            ],
-            codingExercises: [
-                {
-                    id: 'ce-01-04-1',
-                    title: 'Fix the Mutable Default',
-                    problem:
-                        'The function below accumulates entries across calls due to a mutable default argument bug. Fix it so each call starts with a fresh list unless one is explicitly provided.',
-                    requirements: [
-                        'Replace the mutable default with None',
-                        'Create a fresh list inside the function body only when needed',
+                    id: "lq-01-04-2",
+                    type: "multiple-choice",
+                    question: "Why is `def f(bucket=[]):` considered dangerous, and how do you fix it?",
+                    options: [
+                        "The list is recreated on every call, which is slow; use a tuple instead",
+                        "Python raises a SyntaxError for list defaults; use a global list",
+                        "The empty list is created once and shared by every call; default to None and create a new list inside the function",
+                        "The list becomes read-only after the first call; copy it with list()"
                     ],
-                    starterCode:
-                        'def add_entry(entry, log=[]):\n    log.append(entry)\n    return log\n',
-                    expectedBehavior:
-                        'add_entry("a") followed by add_entry("b") should return ["b"] for the second call, not ["a", "b"].',
-                    hints: [
-                        'Use None as the sentinel default instead of a mutable object.',
-                        'Create the real default inside the function body.',
-                    ],
-                    solution:
-                        'def add_entry(entry, log=None):\n    if log is None:\n        log = []\n    log.append(entry)\n    return log\n',
-                    explanation:
-                        'With None as the default, each call that does not supply its own log builds a brand-new list, eliminating the shared-state bug.',
-                },
+                    answer: "The empty list is created once and shared by every call; default to None and create a new list inside the function",
+                    explanation: "This is one of the most common real-world Python bugs, and the None-sentinel pattern is the standard, idiomatic fix.",
+                    part: 2
+                }
             ],
             commonMistakes: [
                 {
@@ -925,54 +853,33 @@ export const pythonModule01: Module = {
             ],
             quizQuestions: [
                 {
-                    id: 'lq-01-05-1',
+                    id: "lq-01-05-1",
+                    type: "multiple-choice",
                     question: "When does a try statement's finally block run?",
-                    type: 'multiple-choice',
                     options: [
-                        'Only if an exception is raised',
-                        'Only if no exception is raised',
-                        'Always, whether or not an exception occurred',
-                        'Only if the except block matches',
+                        "Only if an exception is raised",
+                        "Only if no exception is raised",
+                        "Always, whether or not an exception occurred",
+                        "Only if the except block matches"
                     ],
-                    answer: 'Always, whether or not an exception occurred',
-                    explanation:
-                        'finally runs unconditionally, making it the right place for cleanup like closing files or releasing locks.',
+                    answer: "Always, whether or not an exception occurred",
+                    explanation: "finally runs unconditionally, making it the right place for cleanup like closing files or releasing locks.",
+                    part: 1
                 },
                 {
-                    id: 'lq-01-05-2',
-                    question:
-                        'What does raise NewError(...) from original_error preserve, and why is that useful?',
-                    type: 'short-answer',
-                    answer:
-                        'It sets original_error as the new exception\'s __cause__, so the traceback shows both errors clearly, making it obvious what the root cause of the failure was.',
-                    explanation:
-                        'Without explicit chaining, debugging a wrapped exception can require guesswork about what the underlying failure actually was.',
-                },
-            ],
-            codingExercises: [
-                {
-                    id: 'ce-01-05-1',
-                    title: 'Custom Exception Hierarchy',
-                    problem:
-                        'Define a base exception ValidationError, and two subclasses MissingFieldError and InvalidTypeError. Write validate(data) that raises MissingFieldError if "name" is missing, or InvalidTypeError if data["name"] is not a str.',
-                    requirements: [
-                        'ValidationError should subclass Exception',
-                        'MissingFieldError and InvalidTypeError should subclass ValidationError',
-                        'validate should check for the missing field before checking the type',
+                    id: "lq-01-05-2",
+                    type: "multiple-choice",
+                    question: "What does raise NewError(...) from original_error preserve, and why is that useful?",
+                    options: [
+                        "It deletes original_error so only the new error is shown",
+                        "It re-raises original_error after NewError is handled",
+                        "It silences NewError when original_error was already handled",
+                        "It sets original_error as __cause__, so the traceback shows both errors and the root cause"
                     ],
-                    starterCode:
-                        'class ValidationError(Exception):\n    pass\n\n# TODO: define MissingFieldError and InvalidTypeError\n\ndef validate(data):\n    # TODO\n    pass\n',
-                    expectedBehavior:
-                        'validate({"name": "Ada"}) returns True; validate({}) raises MissingFieldError; validate({"name": 5}) raises InvalidTypeError.',
-                    hints: [
-                        'Subclass Exception (or your base error) to build a hierarchy.',
-                        'Check for key presence before checking the type.',
-                    ],
-                    solution:
-                        'class ValidationError(Exception):\n    pass\n\nclass MissingFieldError(ValidationError):\n    pass\n\nclass InvalidTypeError(ValidationError):\n    pass\n\ndef validate(data):\n    if "name" not in data:\n        raise MissingFieldError("name is required")\n    if not isinstance(data["name"], str):\n        raise InvalidTypeError("name must be a string")\n    return True\n',
-                    explanation:
-                        'This hierarchy lets calling code catch ValidationError broadly, or MissingFieldError / InvalidTypeError specifically, depending on how precise the handling needs to be.',
-                },
+                    answer: "It sets original_error as __cause__, so the traceback shows both errors and the root cause",
+                    explanation: "Without explicit chaining, debugging a wrapped exception can require guesswork about what the underlying failure actually was.",
+                    part: 2
+                }
             ],
             commonMistakes: [
                 {
@@ -1114,57 +1021,33 @@ export const pythonModule01: Module = {
             ],
             quizQuestions: [
                 {
-                    id: 'lq-01-06-1',
+                    id: "lq-01-06-1",
+                    type: "multiple-choice",
                     question: "What does Python check first when you 'import mymodule'?",
-                    type: 'multiple-choice',
                     options: [
-                        'sys.modules, to see if it is already imported',
-                        'The internet, for a matching PyPI package',
-                        'The current function\u2019s local scope',
-                        'Only the current working directory',
+                        "sys.modules, to see if it is already imported",
+                        "The internet, for a matching PyPI package",
+                        "The current function’s local scope",
+                        "Only the current working directory"
                     ],
-                    answer: 'sys.modules, to see if it is already imported',
-                    explanation:
-                        'Python caches imported modules in sys.modules; a repeated import reuses the cached module rather than re-executing it.',
+                    answer: "sys.modules, to see if it is already imported",
+                    explanation: "Python caches imported modules in sys.modules; a repeated import reuses the cached module rather than re-executing it.",
+                    part: 1
                 },
                 {
-                    id: 'lq-01-06-2',
-                    question:
-                        "What does defining __all__ = ['foo', 'bar'] in a module control?",
-                    type: 'multiple-choice',
+                    id: "lq-01-06-2",
+                    type: "multiple-choice",
+                    question: "What does defining __all__ = ['foo', 'bar'] in a module control?",
                     options: [
-                        'Which names are importable at all',
+                        "Which names are importable at all",
                         "Which names 'from module import *' exposes",
-                        'The execution order of module-level code',
-                        'Which functions are private',
+                        "The execution order of module-level code",
+                        "Which functions are private"
                     ],
                     answer: "Which names 'from module import *' exposes",
-                    explanation:
-                        "__all__ only affects wildcard imports; explicit imports like 'from module import _private' still work regardless.",
-                },
-            ],
-            codingExercises: [
-                {
-                    id: 'ce-01-06-1',
-                    title: 'Public API with __all__',
-                    problem:
-                        'Given module-level functions public_fn and _private_fn, write the __all__ list so that "from mymodule import *" only exposes public_fn.',
-                    requirements: [
-                        'Define __all__ as a list containing only the public name',
-                    ],
-                    starterCode:
-                        'def public_fn():\n    return "public"\n\ndef _private_fn():\n    return "private"\n\n# TODO: define __all__\n',
-                    expectedBehavior:
-                        '"_private_fn" in __all__ is False; "public_fn" in __all__ is True.',
-                    hints: [
-                        '__all__ is just a list of strings naming the public symbols.',
-                        "It only affects 'import *', not explicit imports.",
-                    ],
-                    solution:
-                        'def public_fn():\n    return "public"\n\ndef _private_fn():\n    return "private"\n\n__all__ = ["public_fn"]\n',
-                    explanation:
-                        'Listing only "public_fn" in __all__ ensures wildcard imports of this module only bring in the intended public function.',
-                },
+                    explanation: "__all__ only affects wildcard imports; explicit imports like 'from module import _private' still work regardless.",
+                    part: 2
+                }
             ],
             commonMistakes: [
                 {
@@ -1192,4 +1075,5 @@ export const pythonModule01: Module = {
             ],
         },
     ],
+    labs: pythonModule01Labs,
 };

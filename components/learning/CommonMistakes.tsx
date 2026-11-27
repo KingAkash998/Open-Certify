@@ -22,12 +22,12 @@ export function CommonMistakes({ mistakes }: CommonMistakesProps) {
         {mistakes.map((item, idx) => (
           <div
             key={idx}
-            className="p-4 rounded-lg border border-red-500/20 bg-red-500/5 space-y-2">
-            <p className="text-xs font-semibold text-red-400">
+            className="p-4 rounded-lg border border-danger/25 bg-danger/5 space-y-2">
+            <p className="text-xs font-semibold text-danger">
               ❌ {item.mistake}
             </p>
             <p className="text-xs text-muted-foreground">{item.whyItHappens}</p>
-            <div className="p-2.5 rounded bg-surface border border-border text-xs font-mono text-emerald-400">
+            <div className="p-2.5 rounded bg-surface border border-border text-xs font-mono text-success">
               <span className="text-muted-foreground font-sans block text-[10px] mb-1">
                 ✓ Fix / Correct Approach:
               </span>

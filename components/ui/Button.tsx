@@ -13,17 +13,17 @@ export type ButtonVariant =
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon";
 
 const baseStyles =
-  "inline-flex items-center justify-center font-medium border border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none rounded-md";
+  "inline-flex cursor-pointer items-center justify-center font-medium border border-transparent transition-all duration-150 ease-out hover:-translate-y-px hover:shadow-md active:translate-y-0 active:scale-[0.98] active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-none rounded-md";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-primary-foreground hover:opacity-90",
+  primary: "bg-primary text-primary-foreground hover:brightness-110",
   secondary: "bg-surface-muted text-foreground hover:bg-muted border-border",
   outline: "border-border bg-transparent hover:bg-surface-muted text-foreground",
   ghost: "bg-transparent hover:bg-surface-muted text-foreground",
-  glass: "glass glass-hover text-foreground",
-  destructive: "bg-danger text-danger-foreground hover:opacity-90",
-  success: "bg-success text-success-foreground hover:opacity-90",
-  link: "text-primary underline-offset-4 hover:underline p-0 h-auto",
+  glass: "glass glass-hover text-foreground hover:bg-surface-muted/60",
+  destructive: "bg-danger text-danger-foreground hover:brightness-110",
+  success: "bg-success text-success-foreground hover:brightness-110",
+  link: "text-primary underline-offset-4 hover:underline hover:translate-y-0 hover:shadow-none p-0 h-auto",
 };
 
 const sizes: Record<ButtonSize, string> = {

@@ -5,19 +5,14 @@ import { useSyncExternalStore } from "react";
 /*
    features/progress/progress.ts: lesson progress for the whole platform
 
-   One small store that every page can use:
-   - the module page shows ticks, a progress ring and "continue"
-   - the lesson page has a "Mark as complete" button
-   - the dashboard shows totals, a streak and "continue where you left off"
+   One small store that every page can use: the module page shows ticks and a progress
+   ring, the lesson pages complete themselves when the quiz or lab is passed, and the
+   dashboard shows totals, a streak and "continue where you left off".
 
-   WHERE IT IS SAVED: in the visitor's own browser (localStorage), under the
-   key "oc-progress-v1". That means:
-   - it works with no login and no database
-   - it is saved per browser/device, so another device starts empty
-   - it stays in sync between open tabs
-
-   When you add accounts and a database later, only this file needs to
-   change: keep the same function names and save to your server instead.
+   WHERE IT IS SAVED
+   - Signed out: in the visitor's own browser (localStorage), under "oc-progress-v1".
+   - Signed in: on the server, under the account. The server is the source of truth, so
+     a lesson with questions can only be completed by passing its quiz.
 */
 export const PROGRESS_KEY = "oc-progress-v1";
 
@@ -32,12 +27,16 @@ export interface ProgressState {
     /** lesson key -> ISO date when it was completed */
     completed: Record<string, string>;
     last: LastVisited | null;
+    /** false until we know whether the visitor is signed in */
+    checked: boolean;
 }
 
-const EMPTY: ProgressState = { completed: {}, last: null };
+const EMPTY: ProgressState = { completed: {}, last: null, checked: false };
 
 let cache: ProgressState = EMPTY;
 let loaded = false;
+let serverMode = false;
+let serverRequested = false;
 const listeners = new Set<() => void>();
 
 /* Storage section starts here */
@@ -50,9 +49,19 @@ function readStorage(): ProgressState {
             completed:
                 parsed && typeof parsed.completed === "object" && parsed.completed ? parsed.completed : {},
             last: parsed?.last ?? null,
+            checked: cache.checked,
         };
     } catch {
         return EMPTY; // blocked storage or broken data: start clean
+    }
+}
+
+function readStoredOnly(): { completed: Record<string, string>; last: LastVisited | null } {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? "{}");
+        return { completed: parsed.completed ?? {}, last: parsed.last ?? null };
+    } catch {
+        return { completed: {}, last: null };
     }
 }
 
@@ -66,17 +75,67 @@ function ensureLoaded() {
     cache = readStorage();
     // another tab changed the progress
     window.addEventListener("storage", (event) => {
-        if (event.key === PROGRESS_KEY || event.key === null) {
+        if ((event.key === PROGRESS_KEY || event.key === null) && !serverMode) {
             cache = readStorage();
             emit();
         }
     });
+    void checkServer();
+}
+
+/* Server section starts here */
+function applyServer(completed: Record<string, string>) {
+    cache = { ...cache, completed, checked: true };
+    emit();
+}
+
+// Asks the server for the signed-in learner's progress. When nobody is signed in, the browser copy is used.
+async function checkServer() {
+    if (serverRequested) return;
+    serverRequested = true;
+
+    try {
+        const response = await fetch("/api/progress", { cache: "no-store" });
+        if (response.ok) {
+            const data = await response.json();
+            serverMode = true;
+            applyServer(data.completed ?? {});
+            return;
+        }
+    } catch {
+        /* offline: fall back to the browser copy */
+    }
+
+    cache = { ...cache, checked: true };
+    emit();
+}
+
+// Tells the server a lab passed or a lesson was read, and keeps whatever the server really saved
+async function claimOnServer(key: string) {
+    try {
+        const response = await fetch("/api/progress/complete", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ key }),
+        });
+        if (response.ok) {
+            const data = await response.json();
+            applyServer(data.completed ?? {});
+            return;
+        }
+    } catch {
+        /* the next page load shows the saved state */
+    }
+    serverRequested = false;
+    void checkServer();
 }
 
 function save(next: ProgressState) {
     cache = next;
     try {
-        localStorage.setItem(PROGRESS_KEY, JSON.stringify(next));
+        // Signed in: only the "last visited" lesson is kept in the browser, and any old signed-out progress is left alone
+        const stored = serverMode ? { ...readStoredOnly(), last: next.last } : { completed: next.completed, last: next.last };
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(stored));
     } catch {
         /* storage full or blocked: progress still works until the page closes */
     }
@@ -105,39 +164,33 @@ export const exerciseKey = (certSlug: string, moduleSlug: string, lessonSlug: st
     `${certSlug}/${moduleSlug}/${lessonSlug}/ex/${exerciseId}`;
 
 /* Actions section starts here */
+// There is no way to un-complete or tick a lesson by hand. Lessons and labs call this after the
+// quiz or the tests passed, and for a signed-in learner the server decides what is really saved.
 export function markComplete(key: string) {
     ensureLoaded();
     if (key in cache.completed) return; // keep the original completion date
-    save({ ...cache, completed: { ...cache.completed, [key]: new Date().toISOString() } });
-}
 
-export function markIncomplete(key: string) {
-    ensureLoaded();
-    if (!(key in cache.completed)) return;
-    const completed = { ...cache.completed };
-    delete completed[key];
-    save({ ...cache, completed });
-}
-
-export function toggleComplete(key: string) {
-    ensureLoaded();
-    if (key in cache.completed) markIncomplete(key);
-    else markComplete(key);
-}
-
-/** remove progress for everything that starts with a prefix, e.g. "python/core-python/" */
-export function clearPrefix(prefix: string) {
-    ensureLoaded();
-    const completed: Record<string, string> = {};
-    for (const [key, date] of Object.entries(cache.completed)) {
-        if (!key.startsWith(prefix)) completed[key] = date;
+    const completed = { ...cache.completed, [key]: new Date().toISOString() };
+    if (serverMode) {
+        applyServer(completed);
+        void claimOnServer(key);
+        return;
     }
     save({ ...cache, completed });
 }
 
-export function resetAllProgress() {
+export async function resetAllProgress() {
     ensureLoaded();
-    save(EMPTY);
+    if (serverMode) {
+        try {
+            await fetch("/api/progress", { method: "DELETE" });
+        } catch {
+            /* nothing to do: the next page load shows the saved state */
+        }
+        applyServer({});
+        return;
+    }
+    save({ ...EMPTY, checked: true });
 }
 
 /** remembers the lesson a learner opened last (for "continue where you left off") */
@@ -162,7 +215,7 @@ export function useProgress() {
     const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
     const ready = useReady();
     return {
-        ready,
+        ready: ready && state.checked,
         completed: state.completed,
         last: state.last,
         isComplete: (key: string) => key in state.completed,

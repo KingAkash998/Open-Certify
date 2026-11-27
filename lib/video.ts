@@ -32,6 +32,9 @@ export function getYouTubeThumbnail(id: string): string {
   return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 }
 
-export function getYouTubeEmbedUrl(id: string): string {
-  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+// enablejsapi lets the page send play and pause commands to the player.
+// The origin tells YouTube which site is allowed to talk to it.
+export function getYouTubeEmbedUrl(id: string, origin: string): string {
+  const params = new URLSearchParams({ autoplay: "1", rel: "0", playsinline: "1", enablejsapi: "1", origin });
+  return `https://www.youtube-nocookie.com/embed/${id}?${params}`;
 }

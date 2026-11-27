@@ -5,6 +5,7 @@ import "@fontsource-variable/jetbrains-mono";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { DEFAULT_THEME, THEME_STORAGE_KEY } from "@/lib/theme-config";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
       <html lang="en" data-theme={DEFAULT_THEME} suppressHydrationWarning className="h-full antialiased">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <Script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <title> Open Certify</title>
       </head>
       <body className="min-h-full flex flex-col">

@@ -7,6 +7,6 @@ export const metadata: Metadata = {
   description: "Search certifications, modules, and lessons.",
 };
 
-export default function SearchPage() {
-  return <SearchView items={buildSearchIndex()} />;
+export default async function SearchPage() {
+  return <SearchView items={await buildSearchIndex()} />;
 }

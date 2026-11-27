@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "seed": "node --env-file=.env.local scripts/seed.mjs",
+    "db:stats": "node --env-file=.env.local scripts/db-stats.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -25,10 +27,12 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^4.0.0",
     "eslint-config-next": "^0.2.4",
+    "nodemailer": "^10.6.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

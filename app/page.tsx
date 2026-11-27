@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ALL_CERTIFICATIONS } from "@/data";
+import { getCertificationList } from "@/lib/content";
 import { CertificationCard } from "@/components/learning/CertificationCard";
 import Reveal from "@/components/ui/Reveal";
 import BookHero from "@/components/svg/HeroBook";
@@ -29,7 +29,11 @@ const FEATURES = [
 
 const ARROW = <path d="M5 12h14M13 6l6 6-6 6" />;
 
-export default function LandingPage() {
+export const revalidate = 60;
+
+export default async function LandingPage() {
+  const certifications = await getCertificationList();
+
   return (
       <>
           <div className={styles.mobileOnly}>
@@ -104,13 +108,13 @@ export default function LandingPage() {
                     </p>
                   </div>
                   <span className={styles.count}>
-                  {ALL_CERTIFICATIONS.length} {ALL_CERTIFICATIONS.length === 1 ? "track" : "tracks"}
+                  {certifications.length} {certifications.length === 1 ? "track" : "tracks"}
                 </span>
                 </div>
               </Reveal>
 
               <div className={styles.grid}>
-                {ALL_CERTIFICATIONS.map((cert, i) => (
+                {certifications.map((cert, i) => (
                     <Reveal key={cert.id} delay={(i % 3) * 90} className={styles.cardWrap}>
                       <CertificationCard certification={cert} />
                     </Reveal>

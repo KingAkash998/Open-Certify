@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { CertificationOutline } from "@/types/learning";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { useCurrentUser } from "@/features/auth/client";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import {
@@ -49,6 +50,7 @@ function Stat({ label, value, note }: { label: string; value: string; note: stri
 
 export default function DashboardView({ certifications }: { certifications: CertificationOutline[] }) {
   const { ready, completed, last } = useProgress();
+  const { user } = useCurrentUser();
 
   const available = certifications.filter((cert) => cert.modules.length > 0);
   const total = available.reduce((sum, cert) => sum + certProgress(cert, completed).total, 0);
@@ -98,7 +100,17 @@ export default function DashboardView({ certifications }: { certifications: Cert
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Your progress is saved in this browser. Sign-in and syncing across devices are coming later.
+            {user ? (
+              "Your progress is saved to your account."
+            ) : (
+              <>
+                Your progress is saved in this browser.{" "}
+                <Link href="/login?next=/dashboard" className="text-primary underline underline-offset-4">
+                  Sign in
+                </Link>{" "}
+                to keep it on every device.
+              </>
+            )}
           </p>
         </div>
       </div>
